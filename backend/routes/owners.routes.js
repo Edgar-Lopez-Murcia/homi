@@ -5,6 +5,8 @@ import Owners from '../models/verification/Owners.js';
 import verificarToken from '../middleware/auth.js';
 import verificarAdmin from '../middleware/admin.js';
 import verificarDuenio from '../middleware/verificarDuenio.js';
+import { limitadorVerificaciones } from '../middleware/limitadorPeticiones.js';
+import { validarObjectId } from '../middleware/validarObjectId.js';
 
 import { validarSchema } from '../utils/modelValidation.js';
 import { 
@@ -20,7 +22,7 @@ import {
     updateMyVerification,
     changeVerificationStatus,
     deleteVerification
-} from '../controllers/verificationOwners.controller.js';
+} from '../controllers/owners.controller.js';
 
 const router = express.Router();
 
@@ -32,14 +34,17 @@ router.get('/me', verificarToken, getMyVerification);
 
 // Crear solicitud
 router.post('/', 
-    verificarToken, 
+    verificarToken,
+    limitadorVerificaciones,
     validarSchema(verificacionDuenioSchema), 
     createVerification
 );
 
 // Editar solicitud (Solo el dueño de la solicitud)
 router.put('/:id', 
-    verificarToken, 
+    verificarToken,
+    validarObjectId(),
+    limitadorVerificaciones, 
     verificarDuenio(Owners, 'usuario'), 
     validarSchema(editarDuenioSchema), 
     updateMyVerification
@@ -54,7 +59,8 @@ router.get('/', verificarToken, verificarAdmin, getAllVerifications);
 // Cambiar estado 
 router.put('/:id/estado', 
     verificarToken, 
-    verificarAdmin, 
+    verificarAdmin,
+    validarObjectId(), 
     validarSchema(verificacionDuenioEditarSchema), 
     changeVerificationStatus
 );
@@ -63,7 +69,8 @@ router.put('/:id/estado',
 // RUTAS GENERALES (Dinámicas)
 
 router.delete('/:id', 
-    verificarToken, 
+    verificarToken,
+    validarObjectId(), 
     verificarDuenio(Owners, 'usuario'), 
     deleteVerification
 );

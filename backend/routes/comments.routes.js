@@ -6,6 +6,8 @@ import verificarToken from '../middleware/auth.js';
 import verificarAdmin from '../middleware/admin.js';
 import verificarUsuario from '../middleware/usuario.js';
 import verificarDuenio from '../middleware/verificarDuenio.js';
+import { validarObjectId } from '../middleware/validarObjectId.js';
+import { limitadorComentarios } from '../middleware/limitadorPeticiones.js';
 
 import { validarSchema } from '../utils/modelValidation.js';
 import { 
@@ -28,47 +30,53 @@ import {
 
 const router = express.Router();
 
-// =========================================================
+
 // RUTAS ESTÁTICAS / ESPECÍFICAS (SIEMPRE PRIMERO)
-// =========================================================
 
-router.post('/propiedad/:id', verificarToken, verificarUsuario, validarSchema(comentarioSchema), createComment);
 
-router.patch('/reseña/:id/propietario', 
-    verificarToken, 
+router.post('/propiedad/:id', verificarToken, 
+    verificarUsuario, validarObjectId(), limitadorComentarios, 
+    validarSchema(comentarioSchema), createComment);
+
+router.patch('/resena/:id/propietario', 
+    verificarToken,
+    validarObjectId(), 
     validarSchema(respuestaPropietarioSchema), 
     replyToComment
 );
 
-router.patch('/reseña/:id/estado', 
+router.patch('/resena/:id/estado', 
     verificarToken, 
-    verificarAdmin, 
+    verificarAdmin,
+    validarObjectId(), 
     validarSchema(cambiarEstadoSchema), 
     changeCommentStatus
 );
 
-router.patch('/reseña/:id', 
-    verificarToken, 
+router.patch('/resena/:id', 
+    verificarToken,
+    validarObjectId(), 
     verificarDuenio(Comments, 'usuarioComentario', 'propiedad'), 
     validarSchema(editarComentarioSchema),
     updateComment
 );
 
-router.delete('/reseña/:id', 
-    verificarToken, 
+router.delete('/resena/:id', 
+    verificarToken,
+    validarObjectId(), 
     verificarDuenio(Comments, 'usuarioComentario', 'propiedad'), 
     deleteComment
 );
 
-router.post('/:reseñaId/like', verificarToken, toggleLike);
+router.post('/resena/:id/like', verificarToken, validarObjectId(), toggleLike);
 
-router.get('/:propiedadId/promedio', getAverageScore);
+router.get('/propiedad/:id/promedio',validarObjectId(), getAverageScore);
 
 
-// =========================================================
-// RUTAS DINÁMICAS (AL FINAL)
-// =========================================================
 
-router.get('/:propiedadId', getCommentsByProperty);
+// RUTAS DINÁMICAS 
+
+
+router.get('/propiedad/:id',validarObjectId(), getCommentsByProperty);
 
 export default router;

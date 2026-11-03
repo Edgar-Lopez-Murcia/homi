@@ -89,7 +89,9 @@ export const getProperties = async (req, res, next) => {
 
 export const getPropertyById = async (req, res, next) => {
     try {
-        const inmueble = await Properties.findById(req.params.id).populate('propietario', 'nombre imagenPerfil');
+        const inmueble = await Properties.findById(req.params.id)
+            .populate('propietario', 'nombre imagenPerfil')
+            .lean();
         if (!inmueble) return res.status(404).json({ error: 'Inmueble no encontrado' });
         res.json(inmueble);
     } catch (err) {
@@ -123,7 +125,6 @@ export const getPropertiesAnalysis = async (req, res, next) => {
         const { pageNum, limitNum, skip } = calcularPaginacion(req.query);
 
         const filtros = {
-            propietario: req.usuario.id,
             ...filtrarExacto(req.query, ['departamento', 'tipo', 'tipoAlquiler', 'estado']),
             ...filtrarRegex(req.query, ['municipio']),
             ...filtrarRango(req.query, 'precioMin', 'precioMax', 'precio')

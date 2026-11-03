@@ -5,8 +5,10 @@ import Usuario from '../models/Users.js';
 // registro de usuarios
 export const  postRegistro =  async (req, res, next) => {
     try {
-        const { nombre, email, password,  
-            departamento, municipio, verificado } = req.body;
+        const { nombre, email, password, departamento, municipio } = req.body;
+
+        const verificado = false; 
+        const rol = 'usuario';
 
         // Verificar que el email no exista ya
         const existe = await Usuario.findOne({ email });
@@ -128,24 +130,12 @@ export const getPerfil = async (req, res, next) => {
 export const putPerfil = async (req, res, next) => {
     try {
 
-        const {nombre, imagenPerfil, departamento, municipio  } = req.body;
-        const campoActualizar= {};
-
-        if (nombre !== undefined) campoActualizar.nombre = nombre;
-        if (imagenPerfil !== undefined) {
-            if (!validator.isURL(imagenPerfil, { require_protocol: true })) {
-                return res.status(400).json({ error: 'La URL de la imagen de perfil no es válida.' });
-            }
-            campoActualizar.imagenPerfil = imagenPerfil;
-        }
-        if (departamento !== undefined) campoActualizar.departamento = departamento;
-        if (municipio !== undefined) campoActualizar.municipio = municipio;
-
-        const modificacion = await Usuario.findByIdAndUpdate (
+        const modificacion = await Usuario.findByIdAndUpdate(
             req.usuario.id,
-            campoActualizar,
-            {new: true, runValidators: true}
+            req.body, // ¡Directo!
+            { new: true, runValidators: true }
         ).select('-password');
+        
         if (!modificacion) {
             return res.status(404).json({ error: 'El perfil no existe'});
         }

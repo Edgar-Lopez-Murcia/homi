@@ -5,9 +5,11 @@ export const idSchema = z.object({
     id: z.string().regex(/^[0-9a-fA-F]{24}$/, { message: "ID inválido" })
 });
 
-export const emailNormal = z.object({
-    email: z.string().trim().email().min(5).max(100),
-});
+export const emailNormal = z.string()
+    .trim()
+    .email({ message: "Debe ser un correo electrónico válido" })
+    .min(5)
+    .max(100);
 
 // Fecha por tipo de DD/MM/AA
 export const fechaNacimientoSchema = z.string({

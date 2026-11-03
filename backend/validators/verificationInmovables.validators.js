@@ -1,8 +1,7 @@
 // validators/verificationInmobables.validator.js
 import { z } from 'zod';
 
-
-export const verificacionInmuebleSchema = z.object({
+export const verificacionObjetoBase = z.object({
 
     esDueño: z.preprocess((val) => {
         if (val === "true") return true;
@@ -16,7 +15,9 @@ export const verificacionInmuebleSchema = z.object({
 
     autorizacion: z.string().url({ message: "La autorización debe ser una URL válida de archivo" }).optional().or(z.literal('')),
 
+
 })
+export const verificacionInmuebleSchema = verificacionObjetoBase
 .superRefine((datos, ctx) => {
 
     if (datos.esDueño === false) {
@@ -32,9 +33,22 @@ export const verificacionInmuebleSchema = z.object({
 });
 
 
-export const verificacionInmuebleEditarSchema = verificacionInmuebleSchema.partial();
+export const verificacionInmuebleEditarSchema = verificacionObjetoBase.partial()
+.superRefine((datos, ctx) => {
 
-export const validarInmuebleEditarSchema = verificacionInmuebleSchema
+    if (datos.esDueño === false) {
+        
+        if (!datos.autorizacion || datos.autorizacion.trim() === "") {
+            ctx.addIssue({
+                code: z.ZodIssueCode.custom,
+                message: "El documento de autorización es obligatorio si no eres el dueño directo del inmueble",
+                path: ["autorizacion"] 
+            });
+        }
+    }
+});;
+
+export const validarInmuebleEditarSchema = verificacionObjetoBase
     .extend({
         estado: z.enum(['activo', 'inactivo'])
     })

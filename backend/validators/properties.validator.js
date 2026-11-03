@@ -22,7 +22,7 @@ export const zonaCatalogoSchema = z.object({
         'Vestidor', 'Bodega', 'Sala de estar', 'Comedor', 'Cuarto de estudio', 
         'Piso', 'Patio interior', 'Terraza', 'otros'
     ], {
-        errorMap: () => ({ message: "El nombre de la zona proporcionado no es un tipo de zona válido en el sistema" })
+        errorMap: (issue, ctx) => ({ message: "El nombre de la zona proporcionado no es un tipo de zona válido en el sistema" })
     }),
     cantidad: z.coerce.number()
         .int({ message: "La cantidad debe ser un número entero" })
@@ -60,15 +60,15 @@ export const propiedadSchema = z.object({
     descripcion: z.string().trim().min(10).max(500),
     
     tipo: z.enum(['casa', 'apartamento', 'apartamento-estudio', 'habitacion', 'local'], {
-        errorMap: () => ({ message: "El tipo de inmueble debe ser: casa, apartamento, apartamento-estudio, habitacion o local" })
+    errorMap: (issue, ctx) => ({ message: "El tipo de inmueble debe ser: casa, apartamento, apartamento-estudio, habitacion o local" })
     }),
     
     tipoAlquiler: z.enum(['Larga Estancia', 'Corta Estancia', 'Flexible'], {
-        errorMap: () => ({ message: "El tipo de alquiler debe ser: Larga Estancia, Corta Estancia o Flexible" })
+    errorMap: (issue, ctx) => ({ message: "El tipo de alquiler debe ser: Larga Estancia, Corta Estancia o Flexible" })
     }).default('Larga Estancia'),
     
     estado: z.enum(['disponible', 'arrendado', 'suspendido'], {
-        errorMap: () => ({ message: "El estado del inmueble debe ser: disponible, arrendado o suspendido" })
+    errorMap: (issue, ctx) => ({ message: "El estado del inmueble debe ser: disponible, arrendado o suspendido" })
     }).default('disponible'),
     
     precio: z.coerce.number().min(0).max(100000000),
@@ -94,6 +94,4 @@ export const propiedadSchema = z.object({
 });
 
 // 5. Esquema Parcial para Editar una Propiedad (PUT)
-export const propiedadEditarSchema = propiedadSchema
-    .omit({ codigoCorto: true, propietario: true, likes: true })
-    .partial();
+export const propiedadEditarSchema = propiedadSchema.partial();

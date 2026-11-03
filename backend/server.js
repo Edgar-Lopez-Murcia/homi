@@ -1,3 +1,5 @@
+import  dns  from 'node:dns';
+dns.setServers(['8.8.8.8', '1.1.1.1']);
 import 'dotenv/config';
 import validarEnv from './config/env.js';
 validarEnv(); // Valida antes de arrancar

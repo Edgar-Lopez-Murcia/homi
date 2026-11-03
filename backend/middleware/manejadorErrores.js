@@ -1,4 +1,4 @@
-import logger from './logger.js';
+import logger from '../utils/logger.js';
 
 const manejadorErrores = (err, req, res, next) => {
     // 1. Siempre registrar el error en la consola para el desarrollador

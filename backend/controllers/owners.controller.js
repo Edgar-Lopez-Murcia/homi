@@ -42,7 +42,7 @@ export const getAllVerifications = async (req, res, next) => {
 
 export const getMyVerification = async (req, res, next) => {
     try {
-        const solicitud = await Owners.findOne({ usuario: req.usuario.id });
+        const solicitud = await Owners.findOne({ usuario: req.usuario.id }).lean();
         if (!solicitud) {
             return res.status(404).json({ error: 'No tienes una solicitud de verificación activa' });
         }
@@ -104,7 +104,6 @@ export const changeVerificationStatus = async (req, res, next) => {
     try {
         const { estado, motivoRechazo } = req.body;
 
-        // 🚨 Bug corregido: era Propiedad.findByIdAndUpdate
         const editar = await Owners.findByIdAndUpdate(
             req.params.id,
             { estado, motivoRechazo },

@@ -8,7 +8,8 @@ import { getAnalysis, getStatistics,
 // 2. Importamos las herramientas de seguridad y aduana
 import verificarToken from '../middleware/auth.js';
 import verificarAdmin from '../middleware/admin.js';
-import validarSchema from '../utils/modelValidation.js';
+import { validarObjectId } from '../middleware/validarObjectId.js';
+import { validarSchema } from '../utils/modelValidation.js';
 
 // 3. Importamos los esquemas específicos desde la nueva estructura dividida
 import { 
@@ -27,6 +28,6 @@ router.get('/analisis/estadisticas', verificarToken, verificarAdmin, getStatisti
 
 // Ruta para actualizar el tipo de usuario, la verificación y el estado del usuario ( Solo administradores )
 router.put('/actualizar-verificacion/:id',verificarToken, 
-    verificarAdmin, validarSchema(actualizarEstadoSchema), putActualize); 
+    verificarAdmin, validarObjectId(), validarSchema(actualizarEstadoSchema), putActualize); 
 
 export default router;

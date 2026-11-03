@@ -44,7 +44,8 @@ export const getMyVerifications = async (req, res, next) => {
     try {
         // Un usuario puede tener varias propiedades verificadas
         const solicitudes = await Inmovables.find({ usuario: req.usuario.id })
-            .populate('inmueble', 'titulo codigoCorto imagenPrincipal');
+            .populate('inmueble', 'titulo codigoCorto imagenPrincipal')
+            .lean();
 
         if (!solicitudes || solicitudes.length === 0) {
             return res.status(404).json({ error: 'No tienes solicitudes de verificación de inmuebles' });

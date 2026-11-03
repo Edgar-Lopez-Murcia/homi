@@ -1,10 +1,8 @@
-import logger from '../utils/logger.js';
+import logger from './logger.js';
 
 export const validarSchema = (schema) => {
-    return (req, res, next) => {
-        
-        const resultado = schema.safeParse(req.body);
-        
+    return (req, res, next) => {       
+        const resultado = schema.safeParse(req.body);      
         if (!resultado.success) {
             const listaDeErrores = resultado.error.issues.map(issue => ({
                 campo: issue.path.join('.'),
@@ -18,10 +16,8 @@ export const validarSchema = (schema) => {
                 error: "Error de validación", 
                 detalles: listaDeErrores 
             });
-        }
-        
+        }    
         req.body = resultado.data;
-
         next();
     };
 };

@@ -2,6 +2,7 @@
 import express from 'express';
 import verificarToken from '../middleware/auth.js';
 import verificarAdmin from '../middleware/admin.js';
+import { validarObjectId } from '../middleware/validarObjectId.js';
 
 // Importamos el validador estándar y los esquemas de Zod
 import { validarSchema } from '../utils/modelValidation.js';
@@ -34,7 +35,8 @@ router.post('/',
 // Solo Admin puede editar (Usamos el esquema parcial para permitir editar solo un campo)
 router.put('/:id', 
     verificarToken, 
-    verificarAdmin, 
+    verificarAdmin,
+    validarObjectId(), 
     validarSchema(editarInfraccionSchema), 
     updateInfraction
 );
@@ -42,7 +44,8 @@ router.put('/:id',
 // Solo Admin puede eliminar
 router.delete('/:id', 
     verificarToken, 
-    verificarAdmin, 
+    verificarAdmin,
+    validarObjectId(), 
     deleteInfraction
 );
 

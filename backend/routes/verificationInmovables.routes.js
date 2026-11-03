@@ -4,13 +4,15 @@ import Inmovables from '../models/verification/Inmovables.js';
 import verificarToken from '../middleware/auth.js';
 import verificarAdmin from '../middleware/admin.js';
 import verificarDuenio from '../middleware/verificarDuenio.js';
+import { limitadorVerificaciones } from '../middleware/limitadorPeticiones.js';
+import { validarObjectId } from '../middleware/validarObjectId.js';
 import { validarSchema } from '../utils/modelValidation.js';
 
 import { 
     verificacionInmuebleSchema, 
     verificacionInmuebleEditarSchema, 
     validarInmuebleEditarSchema 
-} from '../validators/verificationInmobables.validator.js';
+} from '../validators/verificationInmovables.validators.js';
 
 import {
     getAllVerifications,
@@ -32,14 +34,18 @@ router.get('/me', verificarToken, getMyVerifications);
 
 // Crear solicitud para un inmueble específico
 router.post('/inmueble/:inmuebleId', 
-    verificarToken, 
+    verificarToken,
+    validarObjectId('inmuebleId'),
+    limitadorVerificaciones, 
     validarSchema(verificacionInmuebleSchema), 
     createVerification
 );
 
 // Editar mi solicitud
 router.put('/:id', 
-    verificarToken, 
+    verificarToken,
+    validarObjectId(),
+    limitadorVerificaciones, 
     verificarDuenio(Inmovables, 'usuario'), 
     validarSchema(verificacionInmuebleEditarSchema), 
     updateMyVerification
@@ -55,7 +61,8 @@ router.get('/', verificarToken, verificarAdmin, getAllVerifications);
 // Cambiar estado (activo/inactivo)
 router.put('/:id/estado', 
     verificarToken, 
-    verificarAdmin, 
+    verificarAdmin,
+    validarObjectId(), 
     validarSchema(validarInmuebleEditarSchema), 
     changeVerificationStatus
 );
@@ -65,7 +72,8 @@ router.put('/:id/estado',
 
 
 router.delete('/:id', 
-    verificarToken, 
+    verificarToken,
+    validarObjectId(), 
     verificarDuenio(Inmovables, 'usuario'), 
     deleteVerification
 );

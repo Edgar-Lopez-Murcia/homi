@@ -1,0 +1,122 @@
+[2026-10-31 19:54:52] ERROR: Error detectado: Cannot set property query of #<IncomingMessage> which has only a getter Cannot set property query of #<IncomingMessage> which has only a getter 
+TypeError: Cannot set property query of #<IncomingMessage> which has only a getter
+    at C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\express-mongo-sanitize@2.2.0\node_modules\express-mongo-sanitize\index.js:113:18
+    at Array.forEach (<anonymous>)
+    at C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\express-mongo-sanitize@2.2.0\node_modules\express-mongo-sanitize\index.js:110:44
+    at Layer.handleRequest (C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\router@2.2.0\node_modules\router\lib\layer.js:152:17)
+    at trimPrefix (C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\router@2.2.0\node_modules\router\index.js:342:13)
+    at C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\router@2.2.0\node_modules\router\index.js:297:9
+    at processParams (C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\router@2.2.0\node_modules\router\index.js:582:12)
+    at next (C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\router@2.2.0\node_modules\router\index.js:291:5)
+    at C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\body-parser@2.3.0\node_modules\body-parser\lib\read.js:171:5
+    at AsyncResource.runInAsyncScope (node:async_hooks:228:14)
+[2026-11-02 17:38:05] ERROR: Error detectado: Expected ',' or '}' after property value in JSON at position 76 (line 4 column 1) Expected ',' or '}' after property value in JSON at position 76 (line 4 column 1) 
+SyntaxError: Expected ',' or '}' after property value in JSON at position 76 (line 4 column 1)
+    at JSON.parse (<anonymous>)
+    at parse (C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\body-parser@2.3.0\node_modules\body-parser\lib\types\json.js:91:21)
+    at C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\body-parser@2.3.0\node_modules\body-parser\lib\read.js:162:18
+    at AsyncResource.runInAsyncScope (node:async_hooks:228:14)
+    at invokeCallback (C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\raw-body@3.0.2\node_modules\raw-body\index.js:238:16)
+    at done (C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\raw-body@3.0.2\node_modules\raw-body\index.js:227:7)
+    at IncomingMessage.onEnd (C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\raw-body@3.0.2\node_modules\raw-body\index.js:287:7)
+    at IncomingMessage.emit (node:events:508:28)
+    at endReadableNT (node:internal/streams/readable:1729:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[2026-11-02 17:53:05] ERROR: Error detectado: No se encontró la ruta solicitada: /api/aunth/perfil/6ae89fb2f86918626d55939a No se encontró la ruta solicitada: /api/aunth/perfil/6ae89fb2f86918626d55939a 
+Error: No se encontró la ruta solicitada: /api/aunth/perfil/6ae89fb2f86918626d55939a
+    at file:///C:/Users/MARTIN/Desktop/homi/backend/app.js:55:19
+    at Layer.handleRequest (C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\router@2.2.0\node_modules\router\lib\layer.js:152:17)
+    at trimPrefix (C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\router@2.2.0\node_modules\router\index.js:342:13)
+    at C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\router@2.2.0\node_modules\router\index.js:297:9
+    at processParams (C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\router@2.2.0\node_modules\router\index.js:582:12)
+    at next (C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\router@2.2.0\node_modules\router\index.js:291:5)
+    at file:///C:/Users/MARTIN/Desktop/homi/backend/node_modules/.pnpm/express-rate-limit@8.7.1_express@5.2.1/node_modules/express-rate-limit/dist/index.mjs:1020:7
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async file:///C:/Users/MARTIN/Desktop/homi/backend/node_modules/.pnpm/express-rate-limit@8.7.1_express@5.2.1/node_modules/express-rate-limit/dist/index.mjs:836:5
+[2026-11-02 18:11:24] ERROR: Error detectado: Cannot read properties of undefined (reading 'defaultError') Cannot read properties of undefined (reading 'defaultError') 
+TypeError: Cannot read properties of undefined (reading 'defaultError')
+    at Object.customErrorMap [as customError] (file:///C:/Users/MARTIN/Desktop/homi/backend/validators/zodSetup.js:40:27)
+    at Module.finalizeIssue (file:///C:/Users/MARTIN/Desktop/homi/backend/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/util.js:590:47)
+    at file:///C:/Users/MARTIN/Desktop/homi/backend/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/parse.js:57:58
+    at Array.map (<anonymous>)
+    at get error (file:///C:/Users/MARTIN/Desktop/homi/backend/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/parse.js:57:40)
+    at file:///C:/Users/MARTIN/Desktop/homi/backend/utils/modelValidation.js:7:46
+    at Layer.handleRequest (C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\router@2.2.0\node_modules\router\lib\layer.js:152:17)
+    at next (C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\router@2.2.0\node_modules\router\lib\route.js:157:13)
+    at verificarPublicante (file:///C:/Users/MARTIN/Desktop/homi/backend/middleware/publicante.js:29:9)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+[2026-11-02 18:11:39] ERROR: Error detectado: Cannot read properties of undefined (reading 'defaultError') Cannot read properties of undefined (reading 'defaultError') 
+TypeError: Cannot read properties of undefined (reading 'defaultError')
+    at Object.customErrorMap [as customError] (file:///C:/Users/MARTIN/Desktop/homi/backend/validators/zodSetup.js:40:27)
+    at Module.finalizeIssue (file:///C:/Users/MARTIN/Desktop/homi/backend/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/util.js:590:47)
+    at file:///C:/Users/MARTIN/Desktop/homi/backend/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/parse.js:57:58
+    at Array.map (<anonymous>)
+    at get error (file:///C:/Users/MARTIN/Desktop/homi/backend/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/parse.js:57:40)
+    at file:///C:/Users/MARTIN/Desktop/homi/backend/utils/modelValidation.js:7:46
+    at Layer.handleRequest (C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\router@2.2.0\node_modules\router\lib\layer.js:152:17)
+    at next (C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\router@2.2.0\node_modules\router\lib\route.js:157:13)
+    at verificarPublicante (file:///C:/Users/MARTIN/Desktop/homi/backend/middleware/publicante.js:29:9)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+[2026-11-02 18:12:10] ERROR: Error detectado: Cannot read properties of undefined (reading 'defaultError') Cannot read properties of undefined (reading 'defaultError') 
+TypeError: Cannot read properties of undefined (reading 'defaultError')
+    at Object.customErrorMap [as customError] (file:///C:/Users/MARTIN/Desktop/homi/backend/validators/zodSetup.js:40:27)
+    at Module.finalizeIssue (file:///C:/Users/MARTIN/Desktop/homi/backend/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/util.js:590:47)
+    at file:///C:/Users/MARTIN/Desktop/homi/backend/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/parse.js:57:58
+    at Array.map (<anonymous>)
+    at get error (file:///C:/Users/MARTIN/Desktop/homi/backend/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/parse.js:57:40)
+    at file:///C:/Users/MARTIN/Desktop/homi/backend/utils/modelValidation.js:7:46
+    at Layer.handleRequest (C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\router@2.2.0\node_modules\router\lib\layer.js:152:17)
+    at next (C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\router@2.2.0\node_modules\router\lib\route.js:157:13)
+    at verificarPublicante (file:///C:/Users/MARTIN/Desktop/homi/backend/middleware/publicante.js:29:9)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+[2026-11-02 18:12:40] ERROR: Error detectado: Cannot read properties of undefined (reading 'defaultError') Cannot read properties of undefined (reading 'defaultError') 
+TypeError: Cannot read properties of undefined (reading 'defaultError')
+    at Object.customErrorMap [as customError] (file:///C:/Users/MARTIN/Desktop/homi/backend/validators/zodSetup.js:40:27)
+    at Module.finalizeIssue (file:///C:/Users/MARTIN/Desktop/homi/backend/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/util.js:590:47)
+    at file:///C:/Users/MARTIN/Desktop/homi/backend/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/parse.js:57:58
+    at Array.map (<anonymous>)
+    at get error (file:///C:/Users/MARTIN/Desktop/homi/backend/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/parse.js:57:40)
+    at file:///C:/Users/MARTIN/Desktop/homi/backend/utils/modelValidation.js:7:46
+    at Layer.handleRequest (C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\router@2.2.0\node_modules\router\lib\layer.js:152:17)
+    at next (C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\router@2.2.0\node_modules\router\lib\route.js:157:13)
+    at verificarPublicante (file:///C:/Users/MARTIN/Desktop/homi/backend/middleware/publicante.js:29:9)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+[2026-11-02 18:22:08] ERROR: Error detectado: Cannot read properties of undefined (reading 'defaultError') Cannot read properties of undefined (reading 'defaultError') 
+TypeError: Cannot read properties of undefined (reading 'defaultError')
+    at Object.customErrorMap [as customError] (file:///C:/Users/MARTIN/Desktop/homi/backend/validators/zodSetup.js:40:27)
+    at Module.finalizeIssue (file:///C:/Users/MARTIN/Desktop/homi/backend/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/util.js:590:47)
+    at file:///C:/Users/MARTIN/Desktop/homi/backend/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/parse.js:57:58
+    at Array.map (<anonymous>)
+    at get error (file:///C:/Users/MARTIN/Desktop/homi/backend/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/parse.js:57:40)
+    at file:///C:/Users/MARTIN/Desktop/homi/backend/utils/modelValidation.js:7:46
+    at Layer.handleRequest (C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\router@2.2.0\node_modules\router\lib\layer.js:152:17)
+    at next (C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\router@2.2.0\node_modules\router\lib\route.js:157:13)
+    at verificarPublicante (file:///C:/Users/MARTIN/Desktop/homi/backend/middleware/publicante.js:29:9)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+[2026-11-02 19:37:14] ERROR: Error detectado: Comments is not defined Comments is not defined 
+ReferenceError: Comments is not defined
+    at calcularPromedio (file:///C:/Users/MARTIN/Desktop/homi/backend/utils/aggregationHelpers.js:78:17)
+    at createComment (file:///C:/Users/MARTIN/Desktop/homi/backend/controllers/comments.controller.js:31:57)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+[2026-11-02 20:04:21] ERROR: Error detectado: No se encontró la ruta solicitada: /api/comments/rese%C3%B1a/6ae92cbab99edd71b7ee0634 No se encontró la ruta solicitada: /api/comments/rese%C3%B1a/6ae92cbab99edd71b7ee0634 
+Error: No se encontró la ruta solicitada: /api/comments/rese%C3%B1a/6ae92cbab99edd71b7ee0634
+    at file:///C:/Users/MARTIN/Desktop/homi/backend/app.js:55:19
+    at Layer.handleRequest (C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\router@2.2.0\node_modules\router\lib\layer.js:152:17)
+    at trimPrefix (C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\router@2.2.0\node_modules\router\index.js:342:13)
+    at C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\router@2.2.0\node_modules\router\index.js:297:9
+    at processParams (C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\router@2.2.0\node_modules\router\index.js:582:12)
+    at next (C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\router@2.2.0\node_modules\router\index.js:291:5)
+    at C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\router@2.2.0\node_modules\router\index.js:688:15
+    at next (C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\router@2.2.0\node_modules\router\index.js:276:14)
+    at router.handle (C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\router@2.2.0\node_modules\router\index.js:186:3)
+    at router (C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\router@2.2.0\node_modules\router\index.js:60:12)
+[2026-11-02 20:08:06] ERROR: Error detectado: mongoose is not defined mongoose is not defined 
+ReferenceError: mongoose is not defined
+    at calcularPromedio (file:///C:/Users/MARTIN/Desktop/homi/backend/utils/aggregationHelpers.js:80:28)
+    at updateComment (file:///C:/Users/MARTIN/Desktop/homi/backend/controllers/comments.controller.js:135:57)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+[2026-11-02 20:08:23] ERROR: Error detectado: mongoose is not defined mongoose is not defined 
+ReferenceError: mongoose is not defined
+    at calcularPromedio (file:///C:/Users/MARTIN/Desktop/homi/backend/utils/aggregationHelpers.js:80:28)
+    at updateComment (file:///C:/Users/MARTIN/Desktop/homi/backend/controllers/comments.controller.js:135:57)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)

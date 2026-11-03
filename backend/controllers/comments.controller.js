@@ -28,7 +28,7 @@ export const createComment = async (req, res, next) => {
 
         await nueva.populate('usuarioComentario', 'nombre imagenPerfil');
 
-        const { puntuacionFinal, totalReseñas } = await calcularPromedio(propiedadId);
+        const { puntuacionFinal, totalReseñas } = await calcularPromedio(Comments,propiedadId);
 
         res.status(201).json({
             mensaje: 'Reseña creada con éxito',
@@ -49,10 +49,9 @@ export const createComment = async (req, res, next) => {
 // =========================================================
 export const getCommentsByProperty = async (req, res, next) => {
     try {
-        const { propiedadId } = req.params;
         const { pageNum, limitNum, skip } = calcularPaginacion(req.query);
 
-        const filtro = { propiedad: propiedadId, estado: 'visible' };
+        const filtro = { propiedad: req.params.id, estado: 'visible' };
 
         const [reseñas, total, promedio] = await Promise.all([
             Comments.find(filtro)
@@ -62,7 +61,7 @@ export const getCommentsByProperty = async (req, res, next) => {
                 .limit(limitNum)
                 .lean(),
             Comments.countDocuments(filtro),
-            calcularPromedio(propiedadId)
+            calcularPromedio(Comments,req.params.id)
         ]);
 
         res.json({
@@ -82,7 +81,7 @@ export const getCommentsByProperty = async (req, res, next) => {
 // =========================================================
 export const getAverageScore = async (req, res, next) => {
     try {
-        const data = await calcularPromedio(req.params.propiedadId);
+        const data = await calcularPromedio(Comments,req.params.id);
         res.json(data);
     } catch (err) {
         next(err);
@@ -133,7 +132,7 @@ export const updateComment = async (req, res, next) => {
         await reseña.save();
         await reseña.populate('usuarioComentario', 'nombre imagenPerfil');
         
-        const { puntuacionFinal, totalReseñas } = await calcularPromedio(reseña.propiedad);
+        const { puntuacionFinal, totalReseñas } = await calcularPromedio(Comments, reseña.propiedad);
 
         res.json({
             mensaje: 'Reseña actualizada',
@@ -177,7 +176,7 @@ export const deleteComment = async (req, res, next) => {
         
         await recurso.deleteOne();
 
-        const { puntuacionFinal, totalReseñas } = await calcularPromedio(propiedadId);
+        const { puntuacionFinal, totalReseñas } = await calcularPromedio(Comments,propiedadId);
 
         res.json({
             mensaje: 'Reseña eliminada',
@@ -195,10 +194,9 @@ export const deleteComment = async (req, res, next) => {
 // =========================================================
 export const toggleLike = async (req, res, next) => {
     try {
-        const { reseñaId } = req.params;
         const usuarioId = req.usuario.id;
 
-        const reseña = await Comments.findById(reseñaId).select('+usuariosLike');
+        const reseña = await Comments.findById(req.params.id).select('+usuariosLike');
         if (!reseña) return res.status(404).json({ error: 'Reseña no encontrada' });
 
         const yaDioLike = reseña.usuariosLike.some(id => id.equals(usuarioId));

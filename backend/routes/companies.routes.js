@@ -4,6 +4,8 @@ import Companies from '../models/verification/Companies.js';
 import verificarToken from '../middleware/auth.js';
 import verificarAdmin from '../middleware/admin.js';
 import verificarDuenio from '../middleware/verificarDuenio.js';
+import { limitadorVerificaciones } from '../middleware/limitadorPeticiones.js';
+import { validarObjectId } from '../middleware/validarObjectId.js';
 import { validarSchema } from '../utils/modelValidation.js';
 
 import { 
@@ -19,7 +21,7 @@ import {
     updateMyCompany,
     changeCompanyStatus,
     deleteCompany
-} from '../controllers/verificationCompanies.controller.js';
+} from '../controllers/companies.controller.js';
 
 const router = express.Router();
 
@@ -30,13 +32,16 @@ const router = express.Router();
 router.get('/me', verificarToken, getMyCompany);
 
 router.post('/', 
-    verificarToken, 
+    verificarToken,
+    limitadorVerificaciones, 
     validarSchema(verificarCompaniaSchema), 
     createCompany
 );
 
 router.put('/:id', 
-    verificarToken, 
+    verificarToken,
+    validarObjectId(),
+    limitadorVerificaciones, 
     verificarDuenio(Companies, 'usuario'), 
     validarSchema(editarCompaniaSchema), 
     updateMyCompany
@@ -60,7 +65,8 @@ router.put('/:id/estado',
 
 
 router.delete('/:id', 
-    verificarToken, 
+    verificarToken,
+    validarObjectId(), 
     verificarDuenio(Companies, 'usuario'), 
     deleteCompany
 );

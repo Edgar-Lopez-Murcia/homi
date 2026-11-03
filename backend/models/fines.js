@@ -5,7 +5,7 @@ const multaInfraccionSchema = new Schema({
     
     reportesOrigen: [{ type: Schema.Types.ObjectId, ref: 'Reports', required: true }],
     
-    diasSuspencion: { type: Number, required: true, min: 1 },
+    diasSuspension: { type: Number, required: true, min: 1 },
     fechaInicio: { type: Date, default: Date.now, required: true },
     fechaFin: { type: Date, required: true },
     precioMulta: { type: Number, required: true, min: 0 }, 
@@ -17,7 +17,7 @@ const multaInfraccionSchema = new Schema({
     },
 }, { timestamps: true });
 
-// El mismo hook automático que calcula el fin de la multa
+// El hook automático que calcula el fin de la multa
 multaInfraccionSchema.pre('validate', function(next) {
     if (this.fechaInicio && this.diasSuspencion) {
         const fin = new Date(this.fechaInicio);

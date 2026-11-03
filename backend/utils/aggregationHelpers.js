@@ -1,4 +1,5 @@
 // utils/aggregationHelpers.js
+import mongoose from 'mongoose';
 
 // Respuesta paginada unificada (una sola fuente de verdad)
 export const buildPagedResponse = (total, page, limit, inmuebles) => ({
@@ -74,8 +75,8 @@ export const construirFacetEstadisticas = (campos = []) => {
 };
 
 // calcularemos el promedio de las calificaciones de los comentarios
-export async function calcularPromedio(propiedadId) {
-    const agg = await Comments.aggregate([
+export async function calcularPromedio(modelo,propiedadId) {
+    const agg = await modelo.aggregate([
         { $match: {
             propiedad: new mongoose.Types.ObjectId(propiedadId),
             estado: 'visible'

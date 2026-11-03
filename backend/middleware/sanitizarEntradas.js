@@ -1,12 +1,12 @@
 import xss from 'xss';
 
 const opcionesXss = {
-    whiteList: {},                          // no permite ninguna etiqueta HTML
-    stripIgnoreTag: true,                   // elimina las etiquetas en vez de escaparlas
+    whiteList: {},                          
+    stripIgnoreTag: true,                   
     stripIgnoreTagBody: ['script', 'style']
 };
 
-const CAMPOS_EXCLUIDOS = new Set(['contrasena', 'password', 'token']);
+const CAMPOS_EXCLUIDOS = new Set(['contrasena', 'password', 'token', 'imagenPerfil']);
 const LLAVES_PELIGROSAS = new Set(['__proto__', 'constructor', 'prototype']);
 
 const esObjetoPlano = (v) => {
@@ -17,7 +17,7 @@ const esObjetoPlano = (v) => {
 
 const limpiar = (valor, llave = '') => {
     if (typeof valor === 'string') {
-        return CAMPOS_EXCLUIDOS.has(llave) ? valor : xss(valor, opcionesXss).trim();
+        return CAMPOS_EXCLUIDOS.has(llave) ? valor.trim() : xss(valor, opcionesXss).trim();
     }
     if (Array.isArray(valor)) return valor.map((v) => limpiar(v, llave));
     if (esObjetoPlano(valor)) {
@@ -34,16 +34,18 @@ const limpiar = (valor, llave = '') => {
 const sanitizarEntradas = (req, res, next) => {
     if (req.body) req.body = limpiar(req.body);
 
-    // Funciona en Express 4 y 5 (en el 5, req.query no se puede mutar directamente)
     if (req.query) {
-        Object.defineProperty(req, 'query', {
-            value: limpiar(req.query),
-            writable: true,
-            configurable: true,
-            enumerable: true
-        });
+        const queryLimpia = limpiar(req.query);
+        Object.keys(req.query).forEach(key => delete req.query[key]);
+        Object.assign(req.query, queryLimpia);
     }
-    if (req.params) req.params = limpiar(req.params);
+
+    if (req.params) {
+        const paramsLimpios = limpiar(req.params);
+        Object.keys(req.params).forEach(key => delete req.params[key]);
+        Object.assign(req.params, paramsLimpios);
+    }
+
     next();
 };
 

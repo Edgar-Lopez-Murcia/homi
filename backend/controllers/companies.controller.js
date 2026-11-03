@@ -39,7 +39,7 @@ export const getAllCompanies = async (req, res, next) => {
 
 export const getMyCompany = async (req, res, next) => {
     try {
-        const solicitud = await Companies.findOne({ usuario: req.usuario.id });
+        const solicitud = await Companies.findOne({ usuario: req.usuario.id }).lean();
         if (!solicitud) {
             return res.status(404).json({ error: 'No tienes una solicitud de verificación de empresa activa' });
         }

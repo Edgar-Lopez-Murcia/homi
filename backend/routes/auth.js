@@ -9,7 +9,8 @@ import { postRegistro, postLogin,
 // 2. Importamos las herramientas de seguridad y aduana
 import verificarToken from '../middleware/auth.js';
 import { limitadorLogin, limitadorCambioPassword } from '../middleware/limitadorPeticiones.js';
-import validarSchema from '../utils/modelValidation.js';
+import { validarObjectId } from '../middleware/validarObjectId.js';
+import { validarSchema } from '../utils/modelValidation.js';
 
 // 3. Importamos los esquemas específicos desde la nueva estructura dividida
 import { 
@@ -31,14 +32,14 @@ router.post('/login', limitadorLogin, validarSchema(loginSchema), postLogin );
 router.get('/perfil', verificarToken, getPerfil );
 
 // 7. PUT /api/aunth/perfil - Editar información de perfil
-router.put('/perfil', validarSchema(usuarioEditarSchema),verificarToken, putPerfil );
+router.put('/perfil',verificarToken, validarSchema(usuarioEditarSchema), putPerfil );
 
 // 8. PUT /api/aunth/cambiar-password - cambio  de contraseña
 router.put('/cambiar-password', verificarToken, 
     validarSchema(cambioPasswordSchema), limitadorCambioPassword, putCambiarPassword );
 
 // 9. DELETE /api/aunth/perfil/:id - elimnacion de cuenta
-router.delete('/perfil/:id', verificarToken, deleteEliminarCuenta);
+router.delete('/perfil/:id', verificarToken, validarObjectId(), deleteEliminarCuenta);
 
 
 // 4. Exportar el router

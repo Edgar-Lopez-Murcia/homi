@@ -67,5 +67,39 @@ const limitadorCambioPassword = rateLimit({
     legacyHeaders: false,
 });
 
-export { limitadorGlobal, limitadorLogin, limitadorLikes, limitadorComentarios, limitadorCambioPassword };
+const limitadorReportes = rateLimit({
+    windowMs: 60 * 60 * 1000, // 1 hora
+    max: 5, // Máximo 5 reportes por hora por usuario
+    keyGenerator: (req) => req.usuario ? req.usuario.id : ipKeyGenerator(req.ip),
+    message: { error: "Has enviado demasiados reportes. Por favor, espera una hora antes de enviar otro." },
+    standardHeaders: true,
+    legacyHeaders: false,
+});
+
+// Para evitar spam en las solicitudes de verificación (Owners/Companies/Inmovables)
+const limitadorVerificaciones = rateLimit({
+    windowMs: 24 * 60 * 60 * 1000, // 1 día
+    max: 5, // Máximo 3 intentos por día (por si se equivocan subiendo documentos)
+    keyGenerator: (req) => req.usuario ? req.usuario.id : ipKeyGenerator(req.ip),
+    message: { error: "Has excedido el límite de intentos de verificación diarios. Intenta mañana." },
+    standardHeaders: true,
+    legacyHeaders: false,
+});
+
+//  Para creación de inmuebles (evitar que un bot publique 1000 casas de golpe)
+const limitadorCreacionPropiedades = rateLimit({
+    windowMs: 24 * 60 * 60 * 1000, // 1 día
+    max: 10, // Máximo 10 publicaciones por día
+    keyGenerator: (req) => req.usuario ? req.usuario.id : ipKeyGenerator(req.ip),
+    message: { error: "Has alcanzado el límite de publicaciones diarias." },
+    standardHeaders: true,
+    legacyHeaders: false,
+});
+
+export { 
+    limitadorGlobal, limitadorLogin, limitadorLikes, 
+    limitadorComentarios, limitadorCambioPassword,
+    limitadorReportes, limitadorVerificaciones, limitadorCreacionPropiedades
+};
+
 

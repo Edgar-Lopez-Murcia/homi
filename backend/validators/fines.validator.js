@@ -1,23 +1,19 @@
 import { z } from 'zod';
+import { idSchema } from './globals.validator.js';
 
-const objectIdRegex = /^[0-9a-fA-F]{24}$/;
-const objectIdSchema = z.string().regex(objectIdRegex);
+// Para cuando el admin crea una multa
+export const crearMultaSchema = z.object({
 
-export const multaInfraccionSchema = z.object({
-    usuarioPenalizado: objectIdSchema,
+    usuarioPenalizado: z.string().regex(idSchema, { message: "ID de usuario no válido" }),
 
-    reportesOrigen: z.array(objectIdSchema).min(1),
+    reportesOrigen: z.array(z.string().regex(idSchema)).min(1, { message: "Debe adjuntar al menos un reporte de origen" }),
 
-    diasSuspecion: z.coerce.number().int().min(1).max(100000),
-    precioMulta: z.coerce.number().min(0).max(10000000),
-
-    fechaInicio: z.coerce.date().default(() => new Date()),
+    diasSuspension: z.coerce.number().min(0).max(3650), 
+    precioMulta: z.coerce.number().min(0).max(100000000)
 });
 
-// ESQUEMA PARCIAL PARA EDICIÓN (Por si necesitan actualizar el estado del pago o la multa)
-export const editarMultaInfraccionSchema = multaInfraccionSchema
-    .extend({
-        pagada: z.coerce.boolean().default(false),
-        estadoPenalizacion: z.enum(['PENDIENTE', 'PAGO_CONFIRMADO', 'EXPIRADA']).default('PENDIENTE')
-    })
-    .partial(); 
+// Para cuando el admin actualiza el estado de pago
+export const actualizarMultaSchema = z.object({
+    pagada: z.boolean(),
+    estadoPenalizacion: z.enum(['PENDIENTE', 'PAGO_CONFIRMADO', 'EXPIRADA'])
+});
