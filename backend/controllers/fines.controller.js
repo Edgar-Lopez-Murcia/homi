@@ -1,4 +1,4 @@
-import Fines from '../models/fines.js';
+import Fines from '../models/Fines.js';
 import { calcularPaginacion } from '../utils/paginationAndFilters.js';
 
 // 1. GET — Listar multas (Admin)

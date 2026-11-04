@@ -19,12 +19,11 @@ const multaInfraccionSchema = new Schema({
 
 // El hook automático que calcula el fin de la multa
 multaInfraccionSchema.pre('validate', function(next) {
-    if (this.fechaInicio && this.diasSuspencion) {
+    if (this.fechaInicio && this.diasSuspension) {
         const fin = new Date(this.fechaInicio);
-        fin.setDate(fin.getDate() + this.diasSuspencion);
+        fin.setDate(fin.getDate() + this.diasSuspension);
         this.fechaFin = fin;
     }
-    next();
 });
 multaInfraccionSchema.index({ usuarioPenalizado: 1, estadoPenalizacion: 1 });
 

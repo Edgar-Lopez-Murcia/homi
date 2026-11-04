@@ -45,7 +45,7 @@ export const getStatistics = async (req, res, next) => {
             ...filtrarExacto(req.query, ['departamento'])
         };
 
-        const camposUsuarios = ['estado', 'rol'];
+        const camposUsuarios = ['estado', 'rol', 'tipoUsuario'];
 
         const estadisticas = await Users.aggregate([
 
@@ -57,17 +57,18 @@ export const getStatistics = async (req, res, next) => {
         ]);
 
         if (!estadisticas || estadisticas.length === 0) {
-            return res.json({ totalGlobal: 0, porEstado: [], porRol: [] });
+            return res.json({ totalGlobal: 0, porEstado: [], porRol: [], porTipoUsuario: [] });
         }
 
-        const { porEstado, porRol } = estadisticas[0];
+        const { porEstado, porRol, porTipoUsuario } = estadisticas[0];
 
         const totalPeriodo = porEstado.reduce((acumulador, item) => acumulador + item.cantidad, 0);
 
         res.json({
             totalGlobal: totalPeriodo, 
             porEstado,  
-            porRol 
+            porRol,
+            porTipoUsuario 
         });
 
     } catch (err) {

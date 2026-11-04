@@ -13,3 +13,5 @@
 [2026-11-03 21:20:27] WARN: Intento de acceso denegado: Petición sin token en la ruta /api/likes/my-likes 
 [2026-11-03 21:35:00] WARN: Validación fallida en [POST] /api/owners - Errores: El número de documento debe contener solo dígitos y tener entre 3 y 12 caracteres, La fecha ingresada no es una fecha válida en el calendario, El valor introducido no es válido en el sistema 
 [2026-11-03 21:36:16] WARN: Validación fallida en [POST] /api/owners - Errores: El número de documento debe contener solo dígitos y tener entre 3 y 12 caracteres 
+[2026-11-04 14:46:57] WARN: Validación fallida en [POST] /api/fines - Errores: Debe introducir object válido, Debe introducir object válido 
+[2026-11-04 16:19:38] WARN: Validación fallida en [PUT] /api/fines/6aeb9fa672df311c41167cc8 - Errores: Debe introducir un valor verdadero/falso válido, El valor introducido no es válido en el sistema 

@@ -13,6 +13,8 @@ export const verificacionObjetoBase = z.object({
         errorMap: () => ({ message: "El documento de propiedad debe ser: Certificado de Tradición, Escritura o Recibo Público" })
     }),
 
+    documentoUrl: z.string().url({ message: "Debe ser una URL válida al archivo del documento" }),
+
     autorizacion: z.string().url({ message: "La autorización debe ser una URL válida de archivo" }).optional().or(z.literal('')),
 
 

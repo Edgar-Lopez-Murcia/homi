@@ -192,3 +192,194 @@ TypeError: def.pattern.test is not a function
     at _.safeParse (file:///Users/ambiente106/homi/backend/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/classic/schemas.js:141:22)
     at file:///Users/ambiente106/homi/backend/utils/modelValidation.js:5:34
     at Layer.handleRequest (/Users/ambiente106/homi/backend/node_modules/.pnpm/router@2.2.0_supports-color@5.5.0/node_modules/router/lib/layer.js:152:17)
+[2026-11-04 14:43:08] ERROR: Error detectado: No se encontró la ruta solicitada: /api/fine No se encontró la ruta solicitada: /api/fine 
+Error: No se encontró la ruta solicitada: /api/fine
+    at file:///C:/Users/MARTIN/Desktop/homi/backend/app.js:55:19
+    at Layer.handleRequest (C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\router@2.2.0_supports-color@5.5.0\node_modules\router\lib\layer.js:152:17)
+    at trimPrefix (C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\router@2.2.0_supports-color@5.5.0\node_modules\router\index.js:342:13)
+    at C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\router@2.2.0_supports-color@5.5.0\node_modules\router\index.js:297:9
+    at processParams (C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\router@2.2.0_supports-color@5.5.0\node_modules\router\index.js:582:12)
+    at next (C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\router@2.2.0_supports-color@5.5.0\node_modules\router\index.js:291:5)
+    at file:///C:/Users/MARTIN/Desktop/homi/backend/node_modules/.pnpm/express-rate-limit@8.7.1_ex_fb8d086ec00486c6a52d9c4082c2bf60/node_modules/express-rate-limit/dist/index.mjs:1020:7
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async file:///C:/Users/MARTIN/Desktop/homi/backend/node_modules/.pnpm/express-rate-limit@8.7.1_ex_fb8d086ec00486c6a52d9c4082c2bf60/node_modules/express-rate-limit/dist/index.mjs:836:5
+[2026-11-04 14:43:15] ERROR: Error detectado: def.pattern.test is not a function def.pattern.test is not a function 
+TypeError: def.pattern.test is not a function
+    at inst._zod.check (file:///C:/Users/MARTIN/Desktop/homi/backend/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/checks.js:364:25)
+    at runChecks (file:///C:/Users/MARTIN/Desktop/homi/backend/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/schemas.js:51:35)
+    at inst._zod.run (file:///C:/Users/MARTIN/Desktop/homi/backend/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/schemas.js:118:20)
+    at eval (eval at compile (file:///C:/Users/MARTIN/Desktop/homi/backend/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/doc.js:35:25), <anonymous>:6:47)
+    at inst._zod.parse (file:///C:/Users/MARTIN/Desktop/homi/backend/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/schemas.js:1215:23)
+    at Internals.wrapped (file:///C:/Users/MARTIN/Desktop/homi/backend/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/memoizer.js:239:32)
+    at Module.<anonymous> (file:///C:/Users/MARTIN/Desktop/homi/backend/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/parse.js:43:32)
+    at _.safeParse (file:///C:/Users/MARTIN/Desktop/homi/backend/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/classic/schemas.js:141:22)
+    at file:///C:/Users/MARTIN/Desktop/homi/backend/utils/modelValidation.js:5:34
+    at Layer.handleRequest (C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\router@2.2.0_supports-color@5.5.0\node_modules\router\lib\layer.js:152:17)
+[2026-11-04 15:10:33] ERROR: Error detectado: next is not a function next is not a function 
+TypeError: next is not a function
+    at model.<anonymous> (file:///C:/Users/MARTIN/Desktop/homi/backend/models/fines.js:27:5)
+    at Kareem.execPre (C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\kareem@3.4.0\node_modules\kareem\index.js:59:39)
+    at model._execDocumentPreHooks (C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\mongoose@9.10.1\node_modules\mongoose\lib\document.js:3328:29)
+    at model.validate (C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\mongoose@9.10.1\node_modules\mongoose\lib\document.js:2770:32)
+    at model.$__save (C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\mongoose@9.10.1\node_modules\mongoose\lib\model.js:399:18)
+    at maybeTracedSave (C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\mongoose@9.10.1\node_modules\mongoose\lib\model.js:676:19)
+    at trace (C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\mongoose@9.10.1\node_modules\mongoose\lib\tracing.js:25:14)
+    at model.save (C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\mongoose@9.10.1\node_modules\mongoose\lib\model.js:674:10)
+    at model.create (C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\mongoose@9.10.1\node_modules\mongoose\lib\model.js:2807:18)
+    at createFine (file:///C:/Users/MARTIN/Desktop/homi/backend/controllers/fines.controller.js:44:40)
+[2026-11-04 15:49:09] ERROR: Error detectado: next is not a function next is not a function 
+TypeError: next is not a function
+    at model.<anonymous> (file:///C:/Users/MARTIN/Desktop/homi/backend/models/fines.js:27:5)
+    at Kareem.execPre (C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\kareem@3.4.0\node_modules\kareem\index.js:59:39)
+    at model._execDocumentPreHooks (C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\mongoose@9.10.1\node_modules\mongoose\lib\document.js:3328:29)
+    at model.validate (C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\mongoose@9.10.1\node_modules\mongoose\lib\document.js:2770:32)
+    at model.$__save (C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\mongoose@9.10.1\node_modules\mongoose\lib\model.js:399:18)
+    at maybeTracedSave (C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\mongoose@9.10.1\node_modules\mongoose\lib\model.js:676:19)
+    at trace (C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\mongoose@9.10.1\node_modules\mongoose\lib\tracing.js:25:14)
+    at model.save (C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\mongoose@9.10.1\node_modules\mongoose\lib\model.js:674:10)
+    at model.create (C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\mongoose@9.10.1\node_modules\mongoose\lib\model.js:2807:18)
+    at createFine (file:///C:/Users/MARTIN/Desktop/homi/backend/controllers/fines.controller.js:44:40)
+[2026-11-04 15:55:57] ERROR: Error detectado: next is not a function next is not a function 
+TypeError: next is not a function
+    at model.<anonymous> (file:///C:/Users/MARTIN/Desktop/homi/backend/models/fines.js:27:5)
+    at Kareem.execPre (C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\kareem@3.4.0\node_modules\kareem\index.js:59:39)
+    at model._execDocumentPreHooks (C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\mongoose@9.10.1\node_modules\mongoose\lib\document.js:3328:29)
+    at model.validate (C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\mongoose@9.10.1\node_modules\mongoose\lib\document.js:2770:32)
+    at model.$__save (C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\mongoose@9.10.1\node_modules\mongoose\lib\model.js:399:18)
+    at maybeTracedSave (C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\mongoose@9.10.1\node_modules\mongoose\lib\model.js:676:19)
+    at trace (C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\mongoose@9.10.1\node_modules\mongoose\lib\tracing.js:25:14)
+    at model.save (C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\mongoose@9.10.1\node_modules\mongoose\lib\model.js:674:10)
+    at model.create (C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\mongoose@9.10.1\node_modules\mongoose\lib\model.js:2807:18)
+    at createFine (file:///C:/Users/MARTIN/Desktop/homi/backend/controllers/fines.controller.js:44:40)
+[2026-11-04 15:56:03] ERROR: Error detectado: next is not a function next is not a function 
+TypeError: next is not a function
+    at model.<anonymous> (file:///C:/Users/MARTIN/Desktop/homi/backend/models/fines.js:27:5)
+    at Kareem.execPre (C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\kareem@3.4.0\node_modules\kareem\index.js:59:39)
+    at model._execDocumentPreHooks (C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\mongoose@9.10.1\node_modules\mongoose\lib\document.js:3328:29)
+    at model.validate (C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\mongoose@9.10.1\node_modules\mongoose\lib\document.js:2770:32)
+    at model.$__save (C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\mongoose@9.10.1\node_modules\mongoose\lib\model.js:399:18)
+    at maybeTracedSave (C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\mongoose@9.10.1\node_modules\mongoose\lib\model.js:676:19)
+    at trace (C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\mongoose@9.10.1\node_modules\mongoose\lib\tracing.js:25:14)
+    at model.save (C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\mongoose@9.10.1\node_modules\mongoose\lib\model.js:674:10)
+    at model.create (C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\mongoose@9.10.1\node_modules\mongoose\lib\model.js:2807:18)
+    at createFine (file:///C:/Users/MARTIN/Desktop/homi/backend/controllers/fines.controller.js:44:40)
+[2026-11-04 16:00:30] ERROR: Error detectado: next is not a function next is not a function 
+TypeError: next is not a function
+    at model.<anonymous> (file:///C:/Users/MARTIN/Desktop/homi/backend/models/Fines.js:27:5)
+    at Kareem.execPre (C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\kareem@3.4.0\node_modules\kareem\index.js:59:39)
+    at model._execDocumentPreHooks (C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\mongoose@9.10.1\node_modules\mongoose\lib\document.js:3328:29)
+    at model.validate (C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\mongoose@9.10.1\node_modules\mongoose\lib\document.js:2770:32)
+    at model.$__save (C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\mongoose@9.10.1\node_modules\mongoose\lib\model.js:399:18)
+    at maybeTracedSave (C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\mongoose@9.10.1\node_modules\mongoose\lib\model.js:676:19)
+    at trace (C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\mongoose@9.10.1\node_modules\mongoose\lib\tracing.js:25:14)
+    at model.save (C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\mongoose@9.10.1\node_modules\mongoose\lib\model.js:674:10)
+    at model.create (C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\mongoose@9.10.1\node_modules\mongoose\lib\model.js:2807:18)
+    at createFine (file:///C:/Users/MARTIN/Desktop/homi/backend/controllers/fines.controller.js:44:40)
+[2026-11-04 16:00:58] ERROR: Error detectado: next is not a function next is not a function 
+TypeError: next is not a function
+    at model.<anonymous> (file:///C:/Users/MARTIN/Desktop/homi/backend/models/Fines.js:27:5)
+    at Kareem.execPre (C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\kareem@3.4.0\node_modules\kareem\index.js:59:39)
+    at model._execDocumentPreHooks (C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\mongoose@9.10.1\node_modules\mongoose\lib\document.js:3328:29)
+    at model.validate (C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\mongoose@9.10.1\node_modules\mongoose\lib\document.js:2770:32)
+    at model.$__save (C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\mongoose@9.10.1\node_modules\mongoose\lib\model.js:399:18)
+    at maybeTracedSave (C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\mongoose@9.10.1\node_modules\mongoose\lib\model.js:676:19)
+    at trace (C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\mongoose@9.10.1\node_modules\mongoose\lib\tracing.js:25:14)
+    at model.save (C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\mongoose@9.10.1\node_modules\mongoose\lib\model.js:674:10)
+    at model.create (C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\mongoose@9.10.1\node_modules\mongoose\lib\model.js:2807:18)
+    at createFine (file:///C:/Users/MARTIN/Desktop/homi/backend/controllers/fines.controller.js:44:40)
+[2026-11-04 16:21:44] ERROR: Error detectado: Invalid element at key "pagada": expected a Zod schema Invalid element at key "pagada": expected a Zod schema 
+Error: Invalid element at key "pagada": expected a Zod schema
+    at normalizeDef (file:///C:/Users/MARTIN/Desktop/homi/backend/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/schemas.js:937:19)
+    at file:///C:/Users/MARTIN/Desktop/homi/backend/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/schemas.js:1090:43
+    at get value (file:///C:/Users/MARTIN/Desktop/homi/backend/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/util.js:41:27)
+    at inst._zod.parse (file:///C:/Users/MARTIN/Desktop/homi/backend/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/schemas.js:1200:39)
+    at Internals.wrapped (file:///C:/Users/MARTIN/Desktop/homi/backend/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/memoizer.js:239:32)
+    at Module.<anonymous> (file:///C:/Users/MARTIN/Desktop/homi/backend/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/parse.js:43:32)
+    at _.safeParse (file:///C:/Users/MARTIN/Desktop/homi/backend/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/classic/schemas.js:141:22)
+    at file:///C:/Users/MARTIN/Desktop/homi/backend/utils/modelValidation.js:5:34
+    at Layer.handleRequest (C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\router@2.2.0_supports-color@5.5.0\node_modules\router\lib\layer.js:152:17)
+    at next (C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\router@2.2.0_supports-color@5.5.0\node_modules\router\lib\route.js:157:13)
+[2026-11-04 16:22:08] ERROR: Error detectado: Invalid element at key "pagada": expected a Zod schema Invalid element at key "pagada": expected a Zod schema 
+Error: Invalid element at key "pagada": expected a Zod schema
+    at normalizeDef (file:///C:/Users/MARTIN/Desktop/homi/backend/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/schemas.js:937:19)
+    at file:///C:/Users/MARTIN/Desktop/homi/backend/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/schemas.js:1090:43
+    at get value (file:///C:/Users/MARTIN/Desktop/homi/backend/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/util.js:41:27)
+    at inst._zod.parse (file:///C:/Users/MARTIN/Desktop/homi/backend/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/schemas.js:1200:39)
+    at Module.<anonymous> (file:///C:/Users/MARTIN/Desktop/homi/backend/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/parse.js:43:32)
+    at _.safeParse (file:///C:/Users/MARTIN/Desktop/homi/backend/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/classic/schemas.js:141:22)
+    at file:///C:/Users/MARTIN/Desktop/homi/backend/utils/modelValidation.js:5:34
+    at Layer.handleRequest (C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\router@2.2.0_supports-color@5.5.0\node_modules\router\lib\layer.js:152:17)
+    at next (C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\router@2.2.0_supports-color@5.5.0\node_modules\router\lib\route.js:157:13)
+    at file:///C:/Users/MARTIN/Desktop/homi/backend/middleware/validarObjectId.js:10:9
+[2026-11-04 16:35:40] ERROR: Error detectado: Cannot read properties of undefined (reading '_zod') Cannot read properties of undefined (reading '_zod') 
+TypeError: Cannot read properties of undefined (reading '_zod')
+    at handlePipeResult (file:///C:/Users/MARTIN/Desktop/homi/backend/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/schemas.js:2325:17)
+    at inst._zod.parse (file:///C:/Users/MARTIN/Desktop/homi/backend/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/schemas.js:2315:16)
+    at inst._zod.parse (file:///C:/Users/MARTIN/Desktop/homi/backend/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/schemas.js:2126:35)
+    at eval (eval at compile (file:///C:/Users/MARTIN/Desktop/homi/backend/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/doc.js:35:25), <anonymous>:48:40)
+    at inst._zod.parse (file:///C:/Users/MARTIN/Desktop/homi/backend/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/schemas.js:1215:23)
+    at Internals.wrapped (file:///C:/Users/MARTIN/Desktop/homi/backend/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/memoizer.js:239:32)
+    at Module.<anonymous> (file:///C:/Users/MARTIN/Desktop/homi/backend/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/parse.js:43:32)
+    at _.safeParse (file:///C:/Users/MARTIN/Desktop/homi/backend/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/classic/schemas.js:141:22)
+    at file:///C:/Users/MARTIN/Desktop/homi/backend/utils/modelValidation.js:5:34
+    at Layer.handleRequest (C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\router@2.2.0_supports-color@5.5.0\node_modules\router\lib\layer.js:152:17)
+[2026-11-04 16:36:46] ERROR: Error detectado: Cannot read properties of undefined (reading '_zod') Cannot read properties of undefined (reading '_zod') 
+TypeError: Cannot read properties of undefined (reading '_zod')
+    at handlePipeResult (file:///C:/Users/MARTIN/Desktop/homi/backend/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/schemas.js:2325:17)
+    at inst._zod.parse (file:///C:/Users/MARTIN/Desktop/homi/backend/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/schemas.js:2315:16)
+    at inst._zod.parse (file:///C:/Users/MARTIN/Desktop/homi/backend/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/schemas.js:2126:35)
+    at eval (eval at compile (file:///C:/Users/MARTIN/Desktop/homi/backend/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/doc.js:35:25), <anonymous>:48:40)
+    at inst._zod.parse (file:///C:/Users/MARTIN/Desktop/homi/backend/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/schemas.js:1215:23)
+    at Module.<anonymous> (file:///C:/Users/MARTIN/Desktop/homi/backend/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/parse.js:43:32)
+    at _.safeParse (file:///C:/Users/MARTIN/Desktop/homi/backend/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/classic/schemas.js:141:22)
+    at file:///C:/Users/MARTIN/Desktop/homi/backend/utils/modelValidation.js:5:34
+    at Layer.handleRequest (C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\router@2.2.0_supports-color@5.5.0\node_modules\router\lib\layer.js:152:17)
+    at next (C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\router@2.2.0_supports-color@5.5.0\node_modules\router\lib\route.js:157:13)
+[2026-11-04 17:11:12] ERROR: Error detectado: No se encontró la ruta solicitada: /api/verificationInmovables/inmueble/6aea82af8dafc46bb2c53503 No se encontró la ruta solicitada: /api/verificationInmovables/inmueble/6aea82af8dafc46bb2c53503 
+Error: No se encontró la ruta solicitada: /api/verificationInmovables/inmueble/6aea82af8dafc46bb2c53503
+    at file:///C:/Users/MARTIN/Desktop/homi/backend/app.js:55:19
+    at Layer.handleRequest (C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\router@2.2.0_supports-color@5.5.0\node_modules\router\lib\layer.js:152:17)
+    at trimPrefix (C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\router@2.2.0_supports-color@5.5.0\node_modules\router\index.js:342:13)
+    at C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\router@2.2.0_supports-color@5.5.0\node_modules\router\index.js:297:9
+    at processParams (C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\router@2.2.0_supports-color@5.5.0\node_modules\router\index.js:582:12)
+    at next (C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\router@2.2.0_supports-color@5.5.0\node_modules\router\index.js:291:5)
+    at C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\router@2.2.0_supports-color@5.5.0\node_modules\router\index.js:688:15
+    at next (C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\router@2.2.0_supports-color@5.5.0\node_modules\router\index.js:276:14)
+    at router.handle (C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\router@2.2.0_supports-color@5.5.0\node_modules\router\index.js:186:3)
+    at router (C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\router@2.2.0_supports-color@5.5.0\node_modules\router\index.js:60:12)
+[2026-11-04 17:12:19] ERROR: Error detectado: No se encontró la ruta solicitada: /api/verificationInmovables/inmueble/6aea82af8dafc46bb2c53503 No se encontró la ruta solicitada: /api/verificationInmovables/inmueble/6aea82af8dafc46bb2c53503 
+Error: No se encontró la ruta solicitada: /api/verificationInmovables/inmueble/6aea82af8dafc46bb2c53503
+    at file:///C:/Users/MARTIN/Desktop/homi/backend/app.js:55:19
+    at Layer.handleRequest (C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\router@2.2.0_supports-color@5.5.0\node_modules\router\lib\layer.js:152:17)
+    at trimPrefix (C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\router@2.2.0_supports-color@5.5.0\node_modules\router\index.js:342:13)
+    at C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\router@2.2.0_supports-color@5.5.0\node_modules\router\index.js:297:9
+    at processParams (C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\router@2.2.0_supports-color@5.5.0\node_modules\router\index.js:582:12)
+    at next (C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\router@2.2.0_supports-color@5.5.0\node_modules\router\index.js:291:5)
+    at C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\router@2.2.0_supports-color@5.5.0\node_modules\router\index.js:688:15
+    at next (C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\router@2.2.0_supports-color@5.5.0\node_modules\router\index.js:276:14)
+    at router.handle (C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\router@2.2.0_supports-color@5.5.0\node_modules\router\index.js:186:3)
+    at router (C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\router@2.2.0_supports-color@5.5.0\node_modules\router\index.js:60:12)
+[2026-11-04 17:12:53] ERROR: Error detectado: No se encontró la ruta solicitada: /api/verificationInmovables/inmueble/6aea82af8dafc46bb2c53503 No se encontró la ruta solicitada: /api/verificationInmovables/inmueble/6aea82af8dafc46bb2c53503 
+Error: No se encontró la ruta solicitada: /api/verificationInmovables/inmueble/6aea82af8dafc46bb2c53503
+    at file:///C:/Users/MARTIN/Desktop/homi/backend/app.js:55:19
+    at Layer.handleRequest (C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\router@2.2.0_supports-color@5.5.0\node_modules\router\lib\layer.js:152:17)
+    at trimPrefix (C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\router@2.2.0_supports-color@5.5.0\node_modules\router\index.js:342:13)
+    at C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\router@2.2.0_supports-color@5.5.0\node_modules\router\index.js:297:9
+    at processParams (C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\router@2.2.0_supports-color@5.5.0\node_modules\router\index.js:582:12)
+    at next (C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\router@2.2.0_supports-color@5.5.0\node_modules\router\index.js:291:5)
+    at C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\router@2.2.0_supports-color@5.5.0\node_modules\router\index.js:688:15
+    at next (C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\router@2.2.0_supports-color@5.5.0\node_modules\router\index.js:276:14)
+    at router.handle (C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\router@2.2.0_supports-color@5.5.0\node_modules\router\index.js:186:3)
+    at router (C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\router@2.2.0_supports-color@5.5.0\node_modules\router\index.js:60:12)
+[2026-11-04 17:22:29] ERROR: Error detectado: No se encontró la ruta solicitada: /api/verificationInmovables/6aebae494eb9d3ed055e6bc5/estado No se encontró la ruta solicitada: /api/verificationInmovables/6aebae494eb9d3ed055e6bc5/estado 
+Error: No se encontró la ruta solicitada: /api/verificationInmovables/6aebae494eb9d3ed055e6bc5/estado
+    at file:///C:/Users/MARTIN/Desktop/homi/backend/app.js:55:19
+    at Layer.handleRequest (C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\router@2.2.0_supports-color@5.5.0\node_modules\router\lib\layer.js:152:17)
+    at trimPrefix (C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\router@2.2.0_supports-color@5.5.0\node_modules\router\index.js:342:13)
+    at C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\router@2.2.0_supports-color@5.5.0\node_modules\router\index.js:297:9
+    at processParams (C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\router@2.2.0_supports-color@5.5.0\node_modules\router\index.js:582:12)
+    at next (C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\router@2.2.0_supports-color@5.5.0\node_modules\router\index.js:291:5)
+    at C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\router@2.2.0_supports-color@5.5.0\node_modules\router\index.js:688:15
+    at next (C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\router@2.2.0_supports-color@5.5.0\node_modules\router\index.js:276:14)
+    at router.handle (C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\router@2.2.0_supports-color@5.5.0\node_modules\router\index.js:186:3)
+    at router (C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\router@2.2.0_supports-color@5.5.0\node_modules\router\index.js:60:12)

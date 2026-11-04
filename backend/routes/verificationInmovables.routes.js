@@ -33,9 +33,9 @@ const router = express.Router();
 router.get('/me', verificarToken, getMyVerifications);
 
 // Crear solicitud para un inmueble específico
-router.post('/inmueble/:inmuebleId', 
+router.post('/inmueble/:id', 
     verificarToken,
-    validarObjectId('inmuebleId'),
+    validarObjectId(),
     limitadorVerificaciones, 
     validarSchema(verificacionInmuebleSchema), 
     createVerification

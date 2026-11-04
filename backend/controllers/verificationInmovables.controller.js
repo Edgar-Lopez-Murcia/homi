@@ -61,11 +61,10 @@ export const getMyVerifications = async (req, res, next) => {
 
 export const createVerification = async (req, res, next) => {
     try {
-        const { inmuebleId } = req.params;
         const { esDueño } = req.body;
 
         // 1. Verificar que el inmueble existe
-        const inmueble = await Properties.findById(inmuebleId).select('propietario');
+        const inmueble = await Properties.findById(req.params.id).select('propietario');
         if (!inmueble) return res.status(404).json({ error: 'El inmueble no existe' });
 
         // 2. Validación de seguridad: Si dice ser el dueño, comprobarlo
@@ -82,7 +81,7 @@ export const createVerification = async (req, res, next) => {
         const datosNuevos = {
             ...req.body, // Zod ya validó todo
             usuario: req.usuario.id,
-            inmueble: inmuebleId
+            inmueble: req.params.id
         };
 
         const crear = await Inmovables.create(datosNuevos);

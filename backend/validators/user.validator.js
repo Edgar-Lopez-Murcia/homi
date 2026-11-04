@@ -56,9 +56,5 @@ export const cambioPasswordSchema = z.object({
 export const actualizarEstadoSchema = z.object({
     estado: z.enum(['ACTIVE', 'SUSPENDED', 'RESTRICTED', 'BANNED', 'INACTIVE']).optional(),
     tipoUsuario: z.enum(['arrendatario', 'propietario', 'empresa']).optional(),
-    verificado: z.preprocess((val) => {
-        if (val === "true") return true;
-        if (val === "false") return false;
-        return val;
-    }).optional(),
-})
+    verificado: z.boolean().optional()
+    }).optional();

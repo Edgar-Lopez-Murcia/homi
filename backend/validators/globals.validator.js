@@ -1,9 +1,9 @@
 import { z } from 'zod';
 
 
-export const idSchema = z.object({
-    id: z.string().regex(/^[0-9a-fA-F]{24}$/, { message: "ID inválido" })
-});
+// En globals.validator.js
+export const idSchema = z.string().regex(/^[0-9a-fA-F]{24}$/, { message: "ID inválido" });
+
 
 export const emailNormal = z.string()
     .trim()

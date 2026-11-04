@@ -10,6 +10,12 @@ const inmuebleVerificacionSchema = new Schema({
         enum: ['Certificado de Tradición', 'Escritura', 'Recibo Público'], required: true
     },
 
+    documentoUrl: {
+        type: String,
+        required: true, 
+        trim: true
+    },
+
     autorizacion: {type: String},
     estado: {type: String, 
         enum: ['activo', 'inactivo'], default: 'activo'

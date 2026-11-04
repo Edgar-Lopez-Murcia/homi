@@ -1,0 +1,2494 @@
+{
+  "info": {
+    "_postman_id": "fe9580d0-2e15-4391-9470-83670904ab77",
+    "name": "Homi Pro API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "57395929",
+    "_collection_link": "https://go.postman.co/collection/57395929-fe9580d0-2e15-4391-9470-83670904ab77?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Users",
+      "item": [
+        {
+          "name": "POST Registro de usuarios",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const response = pm.response.json();\r",
+                  "\r",
+                  "// Solo actúa si la respuesta contiene un token\r",
+                  "if (response.token) {\r",
+                  "    pm.globals.set(\"token\", response.token);\r",
+                  "    console.log(\"✅ Token guardado automáticamente.\");\r",
+                  "} else {\r",
+                  "    // No hagas NADA con la variable token. Solo informa.\r",
+                  "    console.log(\"ℹ️ No se recibió un token nuevo. Se conserva el token anterior si existía.\");\r",
+                  "}"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"nombre\": \"Joseph lopez\",\r\n    \"email\": \"josephlopez@gmail.com\",\r\n    \"password\": \"Password123!\", \r\n    \"departamento\": \"Huila\",\r\n    \"municipio\": \"Garzón\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/auth/registro",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "registro"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST Login de usuarios",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const response = pm.response.json();\r",
+                  "\r",
+                  "if (response.token && typeof response.token === 'string') {\r",
+                  "    const tokenLimpio = response.token.replace(/\"/g, '');\r",
+                  "    \r",
+                  "    pm.environment.set(\"token\", tokenLimpio);\r",
+                  "    console.log(\"✅ Token guardado y limpio:\", tokenLimpio);\r",
+                  "} else {\r",
+                  "    console.log(\"ℹ️ No se recibió un token válido.\");\r",
+                  "}"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"email\": \"edgaradmin123@gmail.com\",\r\n    \"password\": \"Password123!\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/auth/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET Perfil del usuario ",
+          "request": {
+            "auth": {
+              "type": "inherit"
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhZTg5ZmIyZjg2OTE4NjI2ZDU1OTM5YSIsImVtYWlsIjoicGF1bG9hbmRyZXMxMjNAZ21haWwuY29tIiwidmVyaWZpY2FkbyI6ZmFsc2UsInJvbCI6InVzdWFyaW8iLCJlc3RhZG8iOiJBQ1RJVkUiLCJpYXQiOjE3OTM2NTc1ODUsImV4cCI6MTc5Mzc0Mzk4NX0.Jb7QPHr8Vh8jewfcR6Ebri0kXzFdwBrLcbMMd9OuVLc",
+                "type": "text",
+                "id": 0
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/auth/perfil",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "perfil"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PUT Actualizacion de perfil",
+          "request": {
+            "auth": {
+              "type": "inherit"
+            },
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhZTg5ZmIyZjg2OTE4NjI2ZDU1OTM5YSIsImVtYWlsIjoicGF1bG9hbmRyZXMxMjNAZ21haWwuY29tIiwidmVyaWZpY2FkbyI6ZmFsc2UsInJvbCI6InVzdWFyaW8iLCJlc3RhZG8iOiJBQ1RJVkUiLCJpYXQiOjE3OTM2NTc1ODUsImV4cCI6MTc5Mzc0Mzk4NX0.Jb7QPHr8Vh8jewfcR6Ebri0kXzFdwBrLcbMMd9OuVLc",
+                "type": "text",
+                "id": 0
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"nombre\": \" Paulo Andres Actualizado\",\r\n    \"municipio\": \"Envigado\"\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/auth/perfil",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "perfil"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PUT Cambiar contraseña",
+          "request": {
+            "auth": {
+              "type": "inherit"
+            },
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhZTg5ZmIyZjg2OTE4NjI2ZDU1OTM5YSIsImVtYWlsIjoicGF1bG9hbmRyZXMxMjNAZ21haWwuY29tIiwidmVyaWZpY2FkbyI6ZmFsc2UsInJvbCI6InVzdWFyaW8iLCJlc3RhZG8iOiJBQ1RJVkUiLCJpYXQiOjE3OTM2NTc1ODUsImV4cCI6MTc5Mzc0Mzk4NX0.Jb7QPHr8Vh8jewfcR6Ebri0kXzFdwBrLcbMMd9OuVLc",
+                "type": "text",
+                "id": 0
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"passwordActual\": \"NuevaPassword2026!\",\r\n    \"passwordNueva\": \"Password123!\",\r\n    \"confirmarPassword\": \"Password123!\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/auth/cambiar-password",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "cambiar-password"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "DELETE Eliminar Cuenta",
+          "request": {
+            "auth": {
+              "type": "inherit"
+            },
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhZTg5ZmIyZjg2OTE4NjI2ZDU1OTM5YSIsImVtYWlsIjoicGF1bG9hbmRyZXMxMjNAZ21haWwuY29tIiwidmVyaWZpY2FkbyI6ZmFsc2UsInJvbCI6InVzdWFyaW8iLCJlc3RhZG8iOiJBQ1RJVkUiLCJpYXQiOjE3OTM2NTc1ODUsImV4cCI6MTc5Mzc0Mzk4NX0.Jb7QPHr8Vh8jewfcR6Ebri0kXzFdwBrLcbMMd9OuVLc",
+                "type": "text",
+                "id": 0
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/auth/perfil/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "perfil",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "id": 0,
+                  "key": "id",
+                  "value": "6ae89fb2f86918626d55939a",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Properties",
+      "item": [
+        {
+          "name": "POST Crear propiedad",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhZTY5MWEzZWQ5YzAyZTA5NjZjMmY2OSIsImVtYWlsIjoiYWRtaW4xMjNAZ21haWwuY29tIiwidmVyaWZpY2FkbyI6dHJ1ZSwicm9sIjoidXN1YXJpbyIsImVzdGFkbyI6IkFDVElWRSIsImlhdCI6MTc5MzY2MDUxNywiZXhwIjoxNzkzNzQ2OTE3fQ.KpK8QvEwRQP52nH755nMQdAESU7cLriBGFf4H2OWv38",
+                "type": "text",
+                "id": 0
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"titulo\": \"Apartestudio Monoambiente Confortable Cerca a Universidades\",\r\n  \"descripcion\": \"Espacio optimizado y moderno, totalmente dotado, ideal para estudiantes o profesionales independientes. Servicios incluidos en zona de alta valorización.\",\r\n  \"tipo\": \"apartamento-estudio\",\r\n  \"tipoAlquiler\": \"Flexible\",\r\n  \"estado\": \"disponible\",\r\n  \"precio\": 1800000,\r\n  \"imagenPrincipal\": \"https://unsplash.com\",\r\n  \"planosInmueble\": \"https://unsplash.com\",\r\n  \"departamento\": \"Bogotá D.C.\",\r\n  \"municipio\": \"Bogotá\",\r\n  \"direccionExacta\": \"Carrera 7 #45-10, Edificio Livinn\",\r\n  \"detallesDireccion\": \"Piso 5, Apto 508\",\r\n  \"ubicacion\": {\r\n    \"type\": \"Point\",\r\n    \"coordinates\": [-74.0642, 4.6324]\r\n  },\r\n  \"zonas\": [\r\n    { \"nombreZona\": \"Habitación\", \"cantidad\": 1 },\r\n    { \"nombreZona\": \"Cuarto de estudio\", \"cantidad\": 1 },\r\n    { \"nombreZona\": \"Baño\", \"cantidad\": 1 },\r\n    { \"nombreZona\": \"Cocina\", \"cantidad\": 1 }\r\n  ],\r\n  \"areas\": [\r\n    {\r\n      \"nombre\": \"Zona de Descanso Inteligente\",\r\n      \"imagen1\": \"https://unsplash.com\",\r\n      \"imagen2\": \"\",\r\n      \"imagen3\": \"\"\r\n    },\r\n    {\r\n      \"nombre\": \"Escritorio de Trabajo Ergonómico\",\r\n      \"imagen1\": \"https://unsplash.com\",\r\n      \"imagen2\": \"\",\r\n      \"imagen3\": \"\"\r\n    },\r\n    {\r\n      \"nombre\": \"Baño con Ducha de Torre\",\r\n      \"imagen1\": \"https://unsplash.com\",\r\n      \"imagen2\": \"\",\r\n      \"imagen3\": \"\"\r\n    },\r\n    {\r\n      \"nombre\": \"Kitchenette Compacta\",\r\n      \"imagen1\": \"https://unsplash.com\",\r\n      \"imagen2\": \"\",\r\n      \"imagen3\": \"\"\r\n    }\r\n  ]\r\n}\r\n\r\n\r\n\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/properties",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "properties"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PUT Editar propiedad",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "name": "cache-control",
+                "sortOrder": 2,
+                "infoTitle": "We recommend using this header",
+                "info": "Postman added \"Cache-Control: no-cache\" as a precautionary measure to prevent the server from returning stale response when one makes repeated requests.\n\nYou can remove this header in the app settings or enter a new one with a different value.",
+                "allowedToToggle": false,
+                "disableEdit": true,
+                "previewSettingsLink": "Go to settings",
+                "key": "Cache-Control",
+                "value": "no-cache",
+                "system": true,
+                "type": "text"
+              },
+              {
+                "name": "postman-token",
+                "sortOrder": 3,
+                "infoTitle": "We recommend using this header",
+                "info": "The Postman-Token header appends a random UUID to every outgoing request. Postman adds this header for API developers to better debug requests sent and to ensure separate requests appear distinct to the receiving server.\n\nYou can remove this header in the app settings.",
+                "allowedToToggle": false,
+                "disableEdit": true,
+                "previewSettingsLink": "Go to settings",
+                "key": "Postman-Token",
+                "value": "<calculated when request is sent>",
+                "system": true,
+                "type": "text"
+              },
+              {
+                "name": "content-type",
+                "sortOrder": 4,
+                "infoTitle": "This header was automatically added",
+                "info": "The Content-Type header is added to help the server identify the media type of the request body that is present in this request.\n\nUse the request body tab to control the value or to remove this header.",
+                "allowedToToggle": true,
+                "disableEdit": true,
+                "previewSettingsLink": "Go to body",
+                "key": "Content-Type",
+                "value": "application/json",
+                "system": true,
+                "type": "text"
+              },
+              {
+                "name": "content-length",
+                "sortOrder": 5,
+                "infoTitle": "This header was automatically added",
+                "info": "The Content-Length header was added to indicate to the server the size of the request body that is added to this request. Server uses this value to parse the request body accurately.\n\nYou can remove the header or enter a new one with a different value.",
+                "allowedToToggle": true,
+                "disableEdit": true,
+                "previewSettingsLink": "Go to body",
+                "key": "Content-Length",
+                "value": "<calculated when request is sent>",
+                "system": true,
+                "type": "text"
+              },
+              {
+                "name": "host",
+                "sortOrder": 6,
+                "infoTitle": "We recommend using this header",
+                "info": "The Host header is added to identify the domain name for which a request is being sent to the server. This header is implicitly sent by every HTTP client.\n\nYou can remove the header or enter a new one with a different value. It is most likely that without this header, your request will return an HTTP 400 error.",
+                "allowedToToggle": true,
+                "disableEdit": true,
+                "key": "Host",
+                "value": "<calculated when request is sent>",
+                "system": true,
+                "type": "text"
+              },
+              {
+                "name": "user-agent",
+                "sortOrder": 7,
+                "infoTitle": "We recommend using this header",
+                "info": "The User-Agent header is added to help the server identify Postman as the HTTP requesting application or client.\n\nIt is recommended that this header be sent, but you can remove the header or enter a new one with a different value.",
+                "allowedToToggle": true,
+                "disableEdit": true,
+                "key": "User-Agent",
+                "value": "PostmanRuntime/7.56.3",
+                "system": true,
+                "type": "text"
+              },
+              {
+                "name": "accept",
+                "sortOrder": 8,
+                "infoTitle": "We recommend using this header",
+                "info": "The \"Accept: */*\" header is added to tell the server that Postman can understand and process all forms of response content types.\n\nIt is recommended that this header be sent, but you can remove the header or enter a new one with a different value.",
+                "allowedToToggle": true,
+                "disableEdit": true,
+                "key": "Accept",
+                "value": "*/*",
+                "system": true,
+                "type": "text"
+              },
+              {
+                "name": "accept-encoding",
+                "sortOrder": 9,
+                "infoTitle": "We recommend using this header",
+                "info": "The Accept-Encoding header is added to indicate to the server that Postman HTTP client supports a defined list of content-encoding or compression algorithms as response.\n\nYou can remove the header or enter a new one with a different value. Doing that may not accurately render the response within the app.",
+                "allowedToToggle": true,
+                "disableEdit": true,
+                "key": "Accept-Encoding",
+                "value": "gzip, deflate, br",
+                "system": true,
+                "type": "text"
+              },
+              {
+                "name": "connection",
+                "sortOrder": 10,
+                "infoTitle": "We recommend using this header",
+                "info": "Postman added the Connection header to indicate the server to keep the underlying network connection open once the current response is received. This allows Postman to reuse the same connection for faster response times in subsequent requests to the same server.\n\nYou can remove this header or enter a new one with a different value, such as `Connection: Close` to control this behaviour.",
+                "allowedToToggle": true,
+                "disableEdit": true,
+                "key": "Connection",
+                "value": "keep-alive",
+                "system": true,
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhZTY5NjJhZjMxNmZlNTYyOTc4YWEyZSIsImVtYWlsIjoiYWRtaW5TdXByZW1vMTIzNEBnbWFpbC5jb20iLCJ2ZXJpZmljYWRvIjpmYWxzZSwicm9sIjoiYWRtaW4iLCJlc3RhZG8iOiJBQ1RJVkUiLCJpYXQiOjE3OTM2NjkwNzQsImV4cCI6MTc5Mzc1NTQ3NH0.P31a-HiwamhCtayLJYGy-J2pSl5xb5TffLhN9mhhAD0",
+                "type": "text",
+                "id": 0
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"precio\": 2800000,\r\n    \"descripcion\": \"Casa de 2 pisos con excelente iluminación natural. ¡Precio rebajado para este mes!\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/properties/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "properties",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "id": 0,
+                  "key": "id",
+                  "value": "6ae916cb6ab9f490e991bf9c",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET Todas las propiedades",
+          "request": {
+            "auth": {
+              "type": "inherit"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/properties",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "properties"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PUT Editar areas de inmuebles",
+          "request": {
+            "auth": {
+              "type": "inherit"
+            },
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhZTY5MWEzZWQ5YzAyZTA5NjZjMmY2OSIsImVtYWlsIjoiYWRtaW4xMjNAZ21haWwuY29tIiwidmVyaWZpY2FkbyI6dHJ1ZSwicm9sIjoidXN1YXJpbyIsImVzdGFkbyI6IkFDVElWRSIsImlhdCI6MTc5MzY2MDUxNywiZXhwIjoxNzkzNzQ2OTE3fQ.KpK8QvEwRQP52nH755nMQdAESU7cLriBGFf4H2OWv38",
+                "type": "text",
+                "id": 0
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"tipoZona\": \"Habitación\",\r\n    \"nuevasAreas\": [\r\n        {\r\n            \"nombre\": \"Habitación Principal\",\r\n            \"imagen1\": \"https://images.unsplash.com/photo-1616594039964-ae9021a400a0?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80\",\r\n            \"imagen2\": \"https://images.unsplash.com/photo-1615874959474-d609969a20ed?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80\"\r\n        },\r\n        {\r\n            \"nombre\": \"Habitación de Huéspedes\",\r\n            \"imagen1\": \"https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80\"\r\n        }\r\n    ]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/properties/:id/agregar-areas",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "properties",
+                ":id",
+                "agregar-areas"
+              ],
+              "variable": [
+                {
+                  "id": 0,
+                  "key": "id",
+                  "value": "6ae916cb6ab9f490e991bf9c",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PUT Eliminar area del inmueble",
+          "request": {
+            "auth": {
+              "type": "inherit"
+            },
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhZTY5MWEzZWQ5YzAyZTA5NjZjMmY2OSIsImVtYWlsIjoiYWRtaW4xMjNAZ21haWwuY29tIiwidmVyaWZpY2FkbyI6dHJ1ZSwicm9sIjoidXN1YXJpbyIsImVzdGFkbyI6IkFDVElWRSIsImlhdCI6MTc5MzY2MDUxNywiZXhwIjoxNzkzNzQ2OTE3fQ.KpK8QvEwRQP52nH755nMQdAESU7cLriBGFf4H2OWv38",
+                "type": "text",
+                "id": 0
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/properties/:id/eliminar-area/6ae92581b99edd71b7ee0629/Habitación",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "properties",
+                ":id",
+                "eliminar-area",
+                "6ae92581b99edd71b7ee0629",
+                "Habitación"
+              ],
+              "variable": [
+                {
+                  "id": 0,
+                  "key": "id",
+                  "value": "6ae916cb6ab9f490e991bf9c",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET Mis propiedades",
+          "request": {
+            "auth": {
+              "type": "inherit"
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhZTY5MWEzZWQ5YzAyZTA5NjZjMmY2OSIsImVtYWlsIjoiYWRtaW4xMjNAZ21haWwuY29tIiwidmVyaWZpY2FkbyI6dHJ1ZSwicm9sIjoidXN1YXJpbyIsImVzdGFkbyI6IkFDVElWRSIsImlhdCI6MTc5MzY2MDUxNywiZXhwIjoxNzkzNzQ2OTE3fQ.KpK8QvEwRQP52nH755nMQdAESU7cLriBGFf4H2OWv38",
+                "type": "text",
+                "id": 0
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/properties/propios/mis-inmuebles",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "properties",
+                "propios",
+                "mis-inmuebles"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "DELETE Eliminar inmuebles",
+          "request": {
+            "auth": {
+              "type": "inherit"
+            },
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhZTY5MWEzZWQ5YzAyZTA5NjZjMmY2OSIsImVtYWlsIjoiYWRtaW4xMjNAZ21haWwuY29tIiwidmVyaWZpY2FkbyI6dHJ1ZSwicm9sIjoidXN1YXJpbyIsImVzdGFkbyI6IkFDVElWRSIsImlhdCI6MTc5MzY2MDUxNywiZXhwIjoxNzkzNzQ2OTE3fQ.KpK8QvEwRQP52nH755nMQdAESU7cLriBGFf4H2OWv38",
+                "type": "text",
+                "id": 0
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/properties/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "properties",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "id": 0,
+                  "key": "id",
+                  "value": "6ae916cb6ab9f490e991bf9c",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET Una propiedad",
+          "request": {
+            "auth": {
+              "type": "inherit"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/properties/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "properties",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "id": 0,
+                  "key": "id",
+                  "value": "6ae918246ab9f490e991bf9d",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET Analisis de propiedades",
+          "request": {
+            "auth": {
+              "type": "inherit"
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhZTY5NjJhZjMxNmZlNTYyOTc4YWEyZSIsImVtYWlsIjoiYWRtaW5TdXByZW1vMTIzNEBnbWFpbC5jb20iLCJ2ZXJpZmljYWRvIjpmYWxzZSwicm9sIjoiYWRtaW4iLCJlc3RhZG8iOiJBQ1RJVkUiLCJpYXQiOjE3OTM2NjkwNzQsImV4cCI6MTc5Mzc1NTQ3NH0.P31a-HiwamhCtayLJYGy-J2pSl5xb5TffLhN9mhhAD0",
+                "type": "text",
+                "id": 0
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/properties/analisis",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "properties",
+                "analisis"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET Estadisticas de propiedades",
+          "request": {
+            "auth": {
+              "type": "inherit"
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhZTY5NjJhZjMxNmZlNTYyOTc4YWEyZSIsImVtYWlsIjoiYWRtaW5TdXByZW1vMTIzNEBnbWFpbC5jb20iLCJ2ZXJpZmljYWRvIjpmYWxzZSwicm9sIjoiYWRtaW4iLCJlc3RhZG8iOiJBQ1RJVkUiLCJpYXQiOjE3OTM2NjkwNzQsImV4cCI6MTc5Mzc1NTQ3NH0.P31a-HiwamhCtayLJYGy-J2pSl5xb5TffLhN9mhhAD0",
+                "type": "text",
+                "id": 0
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/properties/analisis/estadisticas",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "properties",
+                "analisis",
+                "estadisticas"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Comments",
+      "item": [
+        {
+          "name": "POST Crear comentario",
+          "request": {
+            "auth": {
+              "type": "inherit"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhZTY5MmViZjMxNmZlNTYyOTc4YWEyZCIsImVtYWlsIjoiYWRtaW5JbGFuaWsxMjNAZ21haWwuY29tIiwidmVyaWZpY2FkbyI6ZmFsc2UsInJvbCI6InVzdWFyaW8iLCJlc3RhZG8iOiJBQ1RJVkUiLCJpYXQiOjE3OTM2NjYxNTUsImV4cCI6MTc5Mzc1MjU1NX0.HdahiH4ztQi8d1j-Es5cLp_8mye1P3n6vABEa2tc9kg",
+                "type": "text",
+                "id": 0
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"comentario\": \"Excelente apartamento. La iluminación natural es increíble, todo estaba impecable y la terraza tiene una vista inigualable del sector. Totalmente recomendado para estancias largas.\",\r\n  \"imagenes\": [\r\n    \"https://unsplash.com\",\r\n    \"https://unsplash.com\"\r\n  ],\r\n  \"calificacion\": 5\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/comments/propiedad/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "comments",
+                "propiedad",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "id": 0,
+                  "key": "id",
+                  "value": "6ae918246ab9f490e991bf9d",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PATCH Editar comentario",
+          "request": {
+            "auth": {
+              "type": "inherit"
+            },
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhZTY5MmViZjMxNmZlNTYyOTc4YWEyZCIsImVtYWlsIjoiYWRtaW5JbGFuaWsxMjNAZ21haWwuY29tIiwidmVyaWZpY2FkbyI6ZmFsc2UsInJvbCI6InVzdWFyaW8iLCJlc3RhZG8iOiJBQ1RJVkUiLCJpYXQiOjE3OTM2NjYxNTUsImV4cCI6MTc5Mzc1MjU1NX0.HdahiH4ztQi8d1j-Es5cLp_8mye1P3n6vABEa2tc9kg",
+                "type": "text",
+                "id": 0
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"calificacion\": 3\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/comments/resena/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "comments",
+                "resena",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "id": 0,
+                  "key": "id",
+                  "value": "6ae92cbab99edd71b7ee0634",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PATCH Respuesta del propietario",
+          "request": {
+            "auth": {
+              "type": "inherit"
+            },
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhZTY5MWEzZWQ5YzAyZTA5NjZjMmY2OSIsImVtYWlsIjoiYWRtaW4xMjNAZ21haWwuY29tIiwidmVyaWZpY2FkbyI6dHJ1ZSwicm9sIjoidXN1YXJpbyIsImVzdGFkbyI6IkFDVElWRSIsImlhdCI6MTc5MzY2MDUxNywiZXhwIjoxNzkzNzQ2OTE3fQ.KpK8QvEwRQP52nH755nMQdAESU7cLriBGFf4H2OWv38",
+                "type": "text",
+                "id": 0
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"respuestaPropietario\": \"Muchas gracias por tu comentario.\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/comments/resena/:id/propietario",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "comments",
+                "resena",
+                ":id",
+                "propietario"
+              ],
+              "variable": [
+                {
+                  "id": 0,
+                  "key": "id",
+                  "value": "6ae92cbab99edd71b7ee0634",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PATCH Cambiar estado del comentario",
+          "request": {
+            "auth": {
+              "type": "inherit"
+            },
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhZTY5NjJhZjMxNmZlNTYyOTc4YWEyZSIsImVtYWlsIjoiYWRtaW5TdXByZW1vMTIzNEBnbWFpbC5jb20iLCJ2ZXJpZmljYWRvIjpmYWxzZSwicm9sIjoiYWRtaW4iLCJlc3RhZG8iOiJBQ1RJVkUiLCJpYXQiOjE3OTM2NjkwNzQsImV4cCI6MTc5Mzc1NTQ3NH0.P31a-HiwamhCtayLJYGy-J2pSl5xb5TffLhN9mhhAD0",
+                "type": "text",
+                "id": 0
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"estado\": \"reportado\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/comments/resena/:id/estado",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "comments",
+                "resena",
+                ":id",
+                "estado"
+              ],
+              "variable": [
+                {
+                  "id": 0,
+                  "key": "id",
+                  "value": "6ae92cbab99edd71b7ee0634",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST Dar likes a comentario",
+          "request": {
+            "auth": {
+              "type": "inherit"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhZTY5MWEzZWQ5YzAyZTA5NjZjMmY2OSIsImVtYWlsIjoiYWRtaW4xMjNAZ21haWwuY29tIiwidmVyaWZpY2FkbyI6dHJ1ZSwicm9sIjoidXN1YXJpbyIsImVzdGFkbyI6IkFDVElWRSIsImlhdCI6MTc5MzY2MDUxNywiZXhwIjoxNzkzNzQ2OTE3fQ.KpK8QvEwRQP52nH755nMQdAESU7cLriBGFf4H2OWv38",
+                "type": "text",
+                "id": 0
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/comments/resena/:id/like",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "comments",
+                "resena",
+                ":id",
+                "like"
+              ],
+              "variable": [
+                {
+                  "id": 0,
+                  "key": "id",
+                  "value": "6ae92cbab99edd71b7ee0634",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET Promedio de la publicacion",
+          "request": {
+            "auth": {
+              "type": "inherit"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/comments/propiedad/:id/promedio",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "comments",
+                "propiedad",
+                ":id",
+                "promedio"
+              ],
+              "variable": [
+                {
+                  "id": 0,
+                  "key": "id",
+                  "value": "6ae918246ab9f490e991bf9d",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET Un comentario",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/comments/propiedad/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "comments",
+                "propiedad",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "id": 0,
+                  "key": "id",
+                  "value": "6ae918246ab9f490e991bf9d",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "DELETE Eliminar comentario",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhZTY5MmViZjMxNmZlNTYyOTc4YWEyZCIsImVtYWlsIjoiYWRtaW5JbGFuaWsxMjNAZ21haWwuY29tIiwidmVyaWZpY2FkbyI6ZmFsc2UsInJvbCI6InVzdWFyaW8iLCJlc3RhZG8iOiJBQ1RJVkUiLCJpYXQiOjE3OTM2NjYxNTUsImV4cCI6MTc5Mzc1MjU1NX0.HdahiH4ztQi8d1j-Es5cLp_8mye1P3n6vABEa2tc9kg",
+                "type": "text",
+                "id": 0
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/comments/resena/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "comments",
+                "resena",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "id": 0,
+                  "key": "id",
+                  "value": "6ae92cbab99edd71b7ee0634",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Companies",
+      "item": [
+        {
+          "name": "POST Crear solicitud de compania",
+          "request": {
+            "auth": {
+              "type": "inherit"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhZWE3ZDAxOGRhZmM0NmJiMmM1MzUwMCIsImVtYWlsIjoiaGV5ZGVyMTIzQGdtYWlsLmNvbSIsInZlcmlmaWNhZG8iOmZhbHNlLCJyb2wiOiJ1c3VhcmlvIiwiZXN0YWRvIjoiQUNUSVZFIiwiaWF0IjoxNzkzNzUyMzIxLCJleHAiOjE3OTM4Mzg3MjF9.jrl0mv1Xyc8Sb3-VNfpcHltSHDVWObtLTx6QYD4Cv8c",
+                "type": "text",
+                "id": 0
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"razonSocial\": \"Inmobiliaria Homi Colombia S.A.S.\",\n  \"nit\": \"901234567-1\",\n  \"tipoDocumento\": \"Cédula de Ciudadania\",\n  \"numeroDocumento\": \"1020304050\",\n  \"nombreRepresentante\": \"Martin Alberto Perez\",\n  \"telefonoCorporativo\": \"3158889900\",\n  \"emailCorporativo\": \"contacto@homi-inmobiliaria.com\",\n  \"documentoRepresentante\": [\n    \"https://cloudinary.com\",\n    \"https://cloudinary.com\"\n  ],\n  \"rut\": \"https://cloudinary.com\",\n  \"camaraComercio\": \"https://cloudinary.com\",\n  \"aceptaTratamientoDatos\": true\n}\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/companies",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "companies"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET Mi solicitud de verificacion",
+          "request": {
+            "auth": {
+              "type": "inherit"
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhZWE3ZDAxOGRhZmM0NmJiMmM1MzUwMCIsImVtYWlsIjoiaGV5ZGVyMTIzQGdtYWlsLmNvbSIsInZlcmlmaWNhZG8iOmZhbHNlLCJyb2wiOiJ1c3VhcmlvIiwiZXN0YWRvIjoiQUNUSVZFIiwiaWF0IjoxNzkzNzUyMzIxLCJleHAiOjE3OTM4Mzg3MjF9.jrl0mv1Xyc8Sb3-VNfpcHltSHDVWObtLTx6QYD4Cv8c",
+                "type": "text",
+                "id": 0
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/companies/me",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "companies",
+                "me"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PUT Editar solicitud de verificacion",
+          "request": {
+            "auth": {
+              "type": "inherit"
+            },
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhZWE3ZDAxOGRhZmM0NmJiMmM1MzUwMCIsImVtYWlsIjoiaGV5ZGVyMTIzQGdtYWlsLmNvbSIsInZlcmlmaWNhZG8iOmZhbHNlLCJyb2wiOiJ1c3VhcmlvIiwiZXN0YWRvIjoiQUNUSVZFIiwiaWF0IjoxNzkzNzUyMzIxLCJleHAiOjE3OTM4Mzg3MjF9.jrl0mv1Xyc8Sb3-VNfpcHltSHDVWObtLTx6QYD4Cv8c",
+                "type": "text",
+                "id": 0
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombreRepresentante\": \"heyder Velasco\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/companies/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "companies",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "id": 0,
+                  "key": "id",
+                  "value": "6aea84238dafc46bb2c5350c",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET Todas las solicitudes de verificacion",
+          "request": {
+            "auth": {
+              "type": "inherit"
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhZWE4MWI5OGRhZmM0NmJiMmM1MzUwMiIsImVtYWlsIjoiZWRnYXJhZG1pbjEyM0BnbWFpbC5jb20iLCJ2ZXJpZmljYWRvIjpmYWxzZSwicm9sIjoiYWRtaW4iLCJlc3RhZG8iOiJBQ1RJVkUiLCJpYXQiOjE3OTM3NTM2NjIsImV4cCI6MTc5Mzg0MDA2Mn0.fMF7qheNVERzlaMa2Y8XalgltPRCxBT4BdExaRAsQp4",
+                "type": "text",
+                "id": 0
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/companies",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "companies"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PUT Editar estado de solicitud de verificacion",
+          "request": {
+            "auth": {
+              "type": "inherit"
+            },
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhZWE4MWI5OGRhZmM0NmJiMmM1MzUwMiIsImVtYWlsIjoiZWRnYXJhZG1pbjEyM0BnbWFpbC5jb20iLCJ2ZXJpZmljYWRvIjpmYWxzZSwicm9sIjoiYWRtaW4iLCJlc3RhZG8iOiJBQ1RJVkUiLCJpYXQiOjE3OTM3NTM2NjIsImV4cCI6MTc5Mzg0MDA2Mn0.fMF7qheNVERzlaMa2Y8XalgltPRCxBT4BdExaRAsQp4",
+                "type": "text",
+                "id": 0
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estado\": \"APROBADO\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/companies/:id/estado",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "companies",
+                ":id",
+                "estado"
+              ],
+              "variable": [
+                {
+                  "id": 0,
+                  "key": "id",
+                  "value": "6aea84238dafc46bb2c5350c",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "DELETE Eliminar solicitud de verificacion",
+          "request": {
+            "auth": {
+              "type": "inherit"
+            },
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhZWE3ZDAxOGRhZmM0NmJiMmM1MzUwMCIsImVtYWlsIjoiaGV5ZGVyMTIzQGdtYWlsLmNvbSIsInZlcmlmaWNhZG8iOmZhbHNlLCJyb2wiOiJ1c3VhcmlvIiwiZXN0YWRvIjoiQUNUSVZFIiwiaWF0IjoxNzkzNzUyMzIxLCJleHAiOjE3OTM4Mzg3MjF9.jrl0mv1Xyc8Sb3-VNfpcHltSHDVWObtLTx6QYD4Cv8c",
+                "type": "text",
+                "id": 0
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/companies/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "companies",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "id": 0,
+                  "key": "id",
+                  "value": "6aea84238dafc46bb2c5350c",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Infractions",
+      "item": [
+        {
+          "name": "POST Crear infracciones",
+          "request": {
+            "auth": {
+              "type": "inherit"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhZWE4MWI5OGRhZmM0NmJiMmM1MzUwMiIsImVtYWlsIjoiZWRnYXJhZG1pbjEyM0BnbWFpbC5jb20iLCJ2ZXJpZmljYWRvIjpmYWxzZSwicm9sIjoiYWRtaW4iLCJlc3RhZG8iOiJBQ1RJVkUiLCJpYXQiOjE3OTM3NTM2NjIsImV4cCI6MTc5Mzg0MDA2Mn0.fMF7qheNVERzlaMa2Y8XalgltPRCxBT4BdExaRAsQp4",
+                "type": "text",
+                "id": 0
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Suplantación de identidad o estafa comprobada\",\n  \"descripcion\": \"Intentar hacerse pasar por otra empresa inmobiliaria, utilizar documentos corporativos falsos o reportes validados de cobros de depósitos por inmuebles inexistentes.\",\n  \"gravedad\": \"critica\",\n  \"diasSuspension\": 90, \n  \"multa\": 12000\n}\n\n\n\n\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/infractions",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "infractions"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET Todas las infracciones",
+          "request": {
+            "auth": {
+              "type": "inherit"
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhZWE3ZDAxOGRhZmM0NmJiMmM1MzUwMCIsImVtYWlsIjoiaGV5ZGVyMTIzQGdtYWlsLmNvbSIsInZlcmlmaWNhZG8iOmZhbHNlLCJyb2wiOiJ1c3VhcmlvIiwiZXN0YWRvIjoiQUNUSVZFIiwiaWF0IjoxNzkzNzUyMzIxLCJleHAiOjE3OTM4Mzg3MjF9.jrl0mv1Xyc8Sb3-VNfpcHltSHDVWObtLTx6QYD4Cv8c",
+                "type": "text",
+                "id": 0
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/infractions",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "infractions"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PUT Editar infraccion",
+          "request": {
+            "auth": {
+              "type": "inherit"
+            },
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhZWE4MWI5OGRhZmM0NmJiMmM1MzUwMiIsImVtYWlsIjoiZWRnYXJhZG1pbjEyM0BnbWFpbC5jb20iLCJ2ZXJpZmljYWRvIjpmYWxzZSwicm9sIjoiYWRtaW4iLCJlc3RhZG8iOiJBQ1RJVkUiLCJpYXQiOjE3OTM3NTM2NjIsImV4cCI6MTc5Mzg0MDA2Mn0.fMF7qheNVERzlaMa2Y8XalgltPRCxBT4BdExaRAsQp4",
+                "type": "text",
+                "id": 0
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{ \n  \"multa\": 12000\n}\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/infractions/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "infractions",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "id": 0,
+                  "key": "id",
+                  "value": "6aea8f068dafc46bb2c5350d",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "DELETE Eliminar infraccion",
+          "request": {
+            "auth": {
+              "type": "inherit"
+            },
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhZWE4MWI5OGRhZmM0NmJiMmM1MzUwMiIsImVtYWlsIjoiZWRnYXJhZG1pbjEyM0BnbWFpbC5jb20iLCJ2ZXJpZmljYWRvIjpmYWxzZSwicm9sIjoiYWRtaW4iLCJlc3RhZG8iOiJBQ1RJVkUiLCJpYXQiOjE3OTM3NTM2NjIsImV4cCI6MTc5Mzg0MDA2Mn0.fMF7qheNVERzlaMa2Y8XalgltPRCxBT4BdExaRAsQp4",
+                "type": "text",
+                "id": 0
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/infractions/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "infractions",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "id": 0,
+                  "key": "id",
+                  "value": "6aea8f068dafc46bb2c5350d",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Likes",
+      "item": [
+        {
+          "name": "POST Dar like",
+          "request": {
+            "auth": {
+              "type": "inherit"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhZWE3ZDAxOGRhZmM0NmJiMmM1MzUwMCIsImVtYWlsIjoiaGV5ZGVyMTIzQGdtYWlsLmNvbSIsInZlcmlmaWNhZG8iOmZhbHNlLCJyb2wiOiJ1c3VhcmlvIiwiZXN0YWRvIjoiQUNUSVZFIiwiaWF0IjoxNzkzNzUyMzIxLCJleHAiOjE3OTM4Mzg3MjF9.jrl0mv1Xyc8Sb3-VNfpcHltSHDVWObtLTx6QYD4Cv8c",
+                "type": "text",
+                "id": 0
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/likes/:id/like",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "likes",
+                ":id",
+                "like"
+              ],
+              "variable": [
+                {
+                  "id": 0,
+                  "key": "id",
+                  "value": "6aea82af8dafc46bb2c53503",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET Todos los inmuebles de me gusta",
+          "request": {
+            "auth": {
+              "type": "inherit"
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhZWE3ZDAxOGRhZmM0NmJiMmM1MzUwMCIsImVtYWlsIjoiaGV5ZGVyMTIzQGdtYWlsLmNvbSIsInZlcmlmaWNhZG8iOmZhbHNlLCJyb2wiOiJ1c3VhcmlvIiwiZXN0YWRvIjoiQUNUSVZFIiwiaWF0IjoxNzkzNzUyMzIxLCJleHAiOjE3OTM4Mzg3MjF9.jrl0mv1Xyc8Sb3-VNfpcHltSHDVWObtLTx6QYD4Cv8c",
+                "type": "text",
+                "id": 0
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/likes/my-likes",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "likes",
+                "my-likes"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "DELETE Eliminar like de la publicacion",
+          "request": {
+            "auth": {
+              "type": "inherit"
+            },
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhZWE3ZDAxOGRhZmM0NmJiMmM1MzUwMCIsImVtYWlsIjoiaGV5ZGVyMTIzQGdtYWlsLmNvbSIsInZlcmlmaWNhZG8iOmZhbHNlLCJyb2wiOiJ1c3VhcmlvIiwiZXN0YWRvIjoiQUNUSVZFIiwiaWF0IjoxNzkzNzUyMzIxLCJleHAiOjE3OTM4Mzg3MjF9.jrl0mv1Xyc8Sb3-VNfpcHltSHDVWObtLTx6QYD4Cv8c",
+                "type": "text",
+                "id": 0
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/likes/:id/unlike",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "likes",
+                ":id",
+                "unlike"
+              ],
+              "variable": [
+                {
+                  "id": 0,
+                  "key": "id",
+                  "value": "6aea82af8dafc46bb2c53503",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Owners",
+      "item": [
+        {
+          "name": "POST Crear solicitud de verificacion",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhZWE3ZDAxOGRhZmM0NmJiMmM1MzUwMCIsImVtYWlsIjoiaGV5ZGVyMTIzQGdtYWlsLmNvbSIsInZlcmlmaWNhZG8iOmZhbHNlLCJyb2wiOiJ1c3VhcmlvIiwiZXN0YWRvIjoiQUNUSVZFIiwiaWF0IjoxNzkzNzUyMzIxLCJleHAiOjE3OTM4Mzg3MjF9.jrl0mv1Xyc8Sb3-VNfpcHltSHDVWObtLTx6QYD4Cv8c",
+                "type": "text",
+                "id": 0
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombreUsuario\": \"Marie Laurent\",\n  \"tipoDocumento\": \"Cédula de Extranjería\",\n  \"numeroDocumento\": \"184729106\",\n  \"fechaNacimiento\": \"03-03-2002\",\n  \"telefono\": \"6014567890\",\n  \"email\": \"marie.laurent@example.com\",\n  \"documento\": [\n    \"https://imagenes-seguras.com\",\n    \"https://imagenes-seguras.com\"\n  ],\n  \"selfiDocumento\": \"https://imagenes-seguras.com\",\n  \"rut\": \"https://imagenes-seguras.com\",\n  \"aceptaTratamientoDatos\": true\n}\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/owners",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "owners"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET Todas las solicituddes",
+          "request": {
+            "auth": {
+              "type": "inherit"
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhZWE4MWI5OGRhZmM0NmJiMmM1MzUwMiIsImVtYWlsIjoiZWRnYXJhZG1pbjEyM0BnbWFpbC5jb20iLCJ2ZXJpZmljYWRvIjpmYWxzZSwicm9sIjoiYWRtaW4iLCJlc3RhZG8iOiJBQ1RJVkUiLCJpYXQiOjE3OTM3NTM2NjIsImV4cCI6MTc5Mzg0MDA2Mn0.fMF7qheNVERzlaMa2Y8XalgltPRCxBT4BdExaRAsQp4",
+                "type": "text",
+                "id": 0
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/owners",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "owners"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET Mi solicitud",
+          "request": {
+            "auth": {
+              "type": "inherit"
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhZWE3ZDAxOGRhZmM0NmJiMmM1MzUwMCIsImVtYWlsIjoiaGV5ZGVyMTIzQGdtYWlsLmNvbSIsInZlcmlmaWNhZG8iOmZhbHNlLCJyb2wiOiJ1c3VhcmlvIiwiZXN0YWRvIjoiQUNUSVZFIiwiaWF0IjoxNzkzNzUyMzIxLCJleHAiOjE3OTM4Mzg3MjF9.jrl0mv1Xyc8Sb3-VNfpcHltSHDVWObtLTx6QYD4Cv8c",
+                "type": "text",
+                "id": 0
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/owners/me",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "owners",
+                "me"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PUT Editar solicitud de verificacion",
+          "request": {
+            "auth": {
+              "type": "inherit"
+            },
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhZWE3ZDAxOGRhZmM0NmJiMmM1MzUwMCIsImVtYWlsIjoiaGV5ZGVyMTIzQGdtYWlsLmNvbSIsInZlcmlmaWNhZG8iOmZhbHNlLCJyb2wiOiJ1c3VhcmlvIiwiZXN0YWRvIjoiQUNUSVZFIiwiaWF0IjoxNzkzNzUyMzIxLCJleHAiOjE3OTM4Mzg3MjF9.jrl0mv1Xyc8Sb3-VNfpcHltSHDVWObtLTx6QYD4Cv8c",
+                "type": "text",
+                "id": 0
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"telefono\": \"3484567890\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/owners/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "owners",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "id": 0,
+                  "key": "id",
+                  "value": "6aea9a8a0cbbf23833d3d193",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PUT Actualizacion de estado",
+          "request": {
+            "auth": {
+              "type": "inherit"
+            },
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhZWE4MWI5OGRhZmM0NmJiMmM1MzUwMiIsImVtYWlsIjoiZWRnYXJhZG1pbjEyM0BnbWFpbC5jb20iLCJ2ZXJpZmljYWRvIjpmYWxzZSwicm9sIjoiYWRtaW4iLCJlc3RhZG8iOiJBQ1RJVkUiLCJpYXQiOjE3OTM3NTM2NjIsImV4cCI6MTc5Mzg0MDA2Mn0.fMF7qheNVERzlaMa2Y8XalgltPRCxBT4BdExaRAsQp4",
+                "type": "text",
+                "id": 0
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estado\": \"APROBADO\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/owners/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "owners",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "id": 0,
+                  "key": "id",
+                  "value": "6aea9a8a0cbbf23833d3d193",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "DELETE Eliminar solicitud de verificacion",
+          "request": {
+            "auth": {
+              "type": "inherit"
+            },
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhZWE3ZDAxOGRhZmM0NmJiMmM1MzUwMCIsImVtYWlsIjoiaGV5ZGVyMTIzQGdtYWlsLmNvbSIsInZlcmlmaWNhZG8iOmZhbHNlLCJyb2wiOiJ1c3VhcmlvIiwiZXN0YWRvIjoiQUNUSVZFIiwiaWF0IjoxNzkzNzUyMzIxLCJleHAiOjE3OTM4Mzg3MjF9.jrl0mv1Xyc8Sb3-VNfpcHltSHDVWObtLTx6QYD4Cv8c",
+                "type": "text",
+                "id": 0
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/owners/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "owners",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "id": 0,
+                  "key": "id",
+                  "value": "6aea9a8a0cbbf23833d3d193",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Reports",
+      "item": [
+        {
+          "name": "POST Crear reporte",
+          "request": {
+            "auth": {
+              "type": "inherit"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhZWE3ZDAxOGRhZmM0NmJiMmM1MzUwMCIsImVtYWlsIjoiaGV5ZGVyMTIzQGdtYWlsLmNvbSIsInZlcmlmaWNhZG8iOmZhbHNlLCJyb2wiOiJ1c3VhcmlvIiwiZXN0YWRvIjoiQUNUSVZFIiwiaWF0IjoxNzkzNzUyMzIxLCJleHAiOjE3OTM4Mzg3MjF9.jrl0mv1Xyc8Sb3-VNfpcHltSHDVWObtLTx6QYD4Cv8c",
+                "type": "text",
+                "id": 0
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"usuarioReportado\": \"6aea816c8dafc46bb2c53501\",\n  \"asunto\": \"6aea8f258dafc46bb2c5350e\",\n  \"comentario\": \"El usuario publicó exactamente la misma propiedad bajo un nombre diferente y con ligeros cambios de precio en más de tres ocasiones durante esta mañana, saturando el catálogo de la zona.\",\n  \"imagenPrueba\": [\n    \"https://imagenes-evidencias.com\",\n    \"https://imagenes-evidencias.com\"\n  ]\n}\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/reports",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "reports"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET Listar todos los reportes",
+          "request": {
+            "auth": {
+              "type": "inherit"
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhZWE4MWI5OGRhZmM0NmJiMmM1MzUwMiIsImVtYWlsIjoiZWRnYXJhZG1pbjEyM0BnbWFpbC5jb20iLCJ2ZXJpZmljYWRvIjpmYWxzZSwicm9sIjoiYWRtaW4iLCJlc3RhZG8iOiJBQ1RJVkUiLCJpYXQiOjE3OTM4MjAwMjgsImV4cCI6MTc5MzkwNjQyOH0.TWMvs0M2zOFtMSQCaUYMOeCNEwreqbGFScDv7xeez7A",
+                "type": "text",
+                "id": 0
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/reports",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "reports"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET Un solo reporte",
+          "request": {
+            "auth": {
+              "type": "inherit"
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhZWE4MWI5OGRhZmM0NmJiMmM1MzUwMiIsImVtYWlsIjoiZWRnYXJhZG1pbjEyM0BnbWFpbC5jb20iLCJ2ZXJpZmljYWRvIjpmYWxzZSwicm9sIjoiYWRtaW4iLCJlc3RhZG8iOiJBQ1RJVkUiLCJpYXQiOjE3OTM4MjAwMjgsImV4cCI6MTc5MzkwNjQyOH0.TWMvs0M2zOFtMSQCaUYMOeCNEwreqbGFScDv7xeez7A",
+                "type": "text",
+                "id": 0
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/reports/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "reports",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "id": 0,
+                  "key": "id",
+                  "value": "6aeaa258319efa09d382beb7",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PATCH Cambiar estdo del reporte",
+          "request": {
+            "auth": {
+              "type": "inherit"
+            },
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhZWE4MWI5OGRhZmM0NmJiMmM1MzUwMiIsImVtYWlsIjoiZWRnYXJhZG1pbjEyM0BnbWFpbC5jb20iLCJ2ZXJpZmljYWRvIjpmYWxzZSwicm9sIjoiYWRtaW4iLCJlc3RhZG8iOiJBQ1RJVkUiLCJpYXQiOjE3OTM4MjAwMjgsImV4cCI6MTc5MzkwNjQyOH0.TWMvs0M2zOFtMSQCaUYMOeCNEwreqbGFScDv7xeez7A",
+                "type": "text",
+                "id": 0
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"estado\": \"EN_PROCESO\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/reports/:id/estado",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "reports",
+                ":id",
+                "estado"
+              ],
+              "variable": [
+                {
+                  "id": 0,
+                  "key": "id",
+                  "value": "6aeaa258319efa09d382beb7",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "DELETE Eliminar reporte",
+          "request": {
+            "auth": {
+              "type": "inherit"
+            },
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhZWE4MWI5OGRhZmM0NmJiMmM1MzUwMiIsImVtYWlsIjoiZWRnYXJhZG1pbjEyM0BnbWFpbC5jb20iLCJ2ZXJpZmljYWRvIjpmYWxzZSwicm9sIjoiYWRtaW4iLCJlc3RhZG8iOiJBQ1RJVkUiLCJpYXQiOjE3OTM4MjAwMjgsImV4cCI6MTc5MzkwNjQyOH0.TWMvs0M2zOFtMSQCaUYMOeCNEwreqbGFScDv7xeez7A",
+                "type": "text",
+                "id": 0
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/reports/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "reports",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "id": 0,
+                  "key": "id",
+                  "value": "6aeaa258319efa09d382beb7",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Fines",
+      "item": [
+        {
+          "name": "POST Creacion de multas",
+          "request": {
+            "auth": {
+              "type": "inherit"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhZWE4MWI5OGRhZmM0NmJiMmM1MzUwMiIsImVtYWlsIjoiZWRnYXJhZG1pbjEyM0BnbWFpbC5jb20iLCJ2ZXJpZmljYWRvIjpmYWxzZSwicm9sIjoiYWRtaW4iLCJlc3RhZG8iOiJBQ1RJVkUiLCJpYXQiOjE3OTM4MjAwMjgsImV4cCI6MTc5MzkwNjQyOH0.TWMvs0M2zOFtMSQCaUYMOeCNEwreqbGFScDv7xeez7A",
+                "type": "text",
+                "id": 0
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"usuarioPenalizado\": \"6aea816c8dafc46bb2c53501\",\r\n  \"reportesOrigen\": [\r\n    \"6aeaa258319efa09d382beb7\"\r\n  ],\r\n  \"diasSuspension\": 3,\r\n  \"precioMulta\": 85000\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/fines",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "fines"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET Todas las multas",
+          "request": {
+            "auth": {
+              "type": "inherit"
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhZWE4MWI5OGRhZmM0NmJiMmM1MzUwMiIsImVtYWlsIjoiZWRnYXJhZG1pbjEyM0BnbWFpbC5jb20iLCJ2ZXJpZmljYWRvIjpmYWxzZSwicm9sIjoiYWRtaW4iLCJlc3RhZG8iOiJBQ1RJVkUiLCJpYXQiOjE3OTM4MjAwMjgsImV4cCI6MTc5MzkwNjQyOH0.TWMvs0M2zOFtMSQCaUYMOeCNEwreqbGFScDv7xeez7A",
+                "type": "text",
+                "id": 0
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/fines",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "fines"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET Mi multa",
+          "request": {
+            "auth": {
+              "type": "inherit"
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhZWE4MTZjOGRhZmM0NmJiMmM1MzUwMSIsImVtYWlsIjoiYW5kcmVzbG9wZXoxMjNAZ21haWwuY29tIiwidmVyaWZpY2FkbyI6dHJ1ZSwicm9sIjoidXN1YXJpbyIsImVzdGFkbyI6IkFDVElWRSIsImlhdCI6MTc5MzgxOTk5MiwiZXhwIjoxNzkzOTA2MzkyfQ.Tax7XN-oVVj2TlIUuygzfrhfi8lCutEejGH4QIwpJZ4",
+                "type": "text",
+                "id": 0
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/fines/me",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "fines",
+                "me"
+              ],
+              "query": [
+                {
+                  "key": "",
+                  "value": "",
+                  "type": "text",
+                  "id": 0,
+                  "sortOrder": 0,
+                  "disabled": true
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PUT Actualizar multa",
+          "request": {
+            "auth": {
+              "type": "inherit"
+            },
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhZWE4MWI5OGRhZmM0NmJiMmM1MzUwMiIsImVtYWlsIjoiZWRnYXJhZG1pbjEyM0BnbWFpbC5jb20iLCJ2ZXJpZmljYWRvIjpmYWxzZSwicm9sIjoiYWRtaW4iLCJlc3RhZG8iOiJBQ1RJVkUiLCJpYXQiOjE3OTM4MjAwMjgsImV4cCI6MTc5MzkwNjQyOH0.TWMvs0M2zOFtMSQCaUYMOeCNEwreqbGFScDv7xeez7A",
+                "type": "text",
+                "id": 0
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"estadoPenalizacion\": \"EXPIRADA\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/fines/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "fines",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "id": 0,
+                  "key": "id",
+                  "value": "6aeb9fa672df311c41167cc8",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "DELETE Eliminar multa",
+          "request": {
+            "auth": {
+              "type": "inherit"
+            },
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhZWE4MWI5OGRhZmM0NmJiMmM1MzUwMiIsImVtYWlsIjoiZWRnYXJhZG1pbjEyM0BnbWFpbC5jb20iLCJ2ZXJpZmljYWRvIjpmYWxzZSwicm9sIjoiYWRtaW4iLCJlc3RhZG8iOiJBQ1RJVkUiLCJpYXQiOjE3OTM4MjAwMjgsImV4cCI6MTc5MzkwNjQyOH0.TWMvs0M2zOFtMSQCaUYMOeCNEwreqbGFScDv7xeez7A",
+                "type": "text",
+                "id": 0
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/fines/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "fines",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "id": 0,
+                  "key": "id",
+                  "value": "6aeb9fa672df311c41167cc8",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Statistic",
+      "item": [
+        {
+          "name": "GET Todos los usuarios",
+          "request": {
+            "auth": {
+              "type": "inherit"
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhZWE4MWI5OGRhZmM0NmJiMmM1MzUwMiIsImVtYWlsIjoiZWRnYXJhZG1pbjEyM0BnbWFpbC5jb20iLCJ2ZXJpZmljYWRvIjpmYWxzZSwicm9sIjoiYWRtaW4iLCJlc3RhZG8iOiJBQ1RJVkUiLCJpYXQiOjE3OTM4MjAwMjgsImV4cCI6MTc5MzkwNjQyOH0.TWMvs0M2zOFtMSQCaUYMOeCNEwreqbGFScDv7xeez7A",
+                "type": "text",
+                "id": 0
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/users/analisis",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "users",
+                "analisis"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET Estadisticas de usuarios",
+          "request": {
+            "auth": {
+              "type": "inherit"
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhZWE4MWI5OGRhZmM0NmJiMmM1MzUwMiIsImVtYWlsIjoiZWRnYXJhZG1pbjEyM0BnbWFpbC5jb20iLCJ2ZXJpZmljYWRvIjpmYWxzZSwicm9sIjoiYWRtaW4iLCJlc3RhZG8iOiJBQ1RJVkUiLCJpYXQiOjE3OTM4MjAwMjgsImV4cCI6MTc5MzkwNjQyOH0.TWMvs0M2zOFtMSQCaUYMOeCNEwreqbGFScDv7xeez7A",
+                "type": "text",
+                "id": 0
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/users/analisis/estadisticas",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "users",
+                "analisis",
+                "estadisticas"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PUT Editar estado",
+          "request": {
+            "auth": {
+              "type": "inherit"
+            },
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhZWE4MWI5OGRhZmM0NmJiMmM1MzUwMiIsImVtYWlsIjoiZWRnYXJhZG1pbjEyM0BnbWFpbC5jb20iLCJ2ZXJpZmljYWRvIjpmYWxzZSwicm9sIjoiYWRtaW4iLCJlc3RhZG8iOiJBQ1RJVkUiLCJpYXQiOjE3OTM4MjAwMjgsImV4cCI6MTc5MzkwNjQyOH0.TWMvs0M2zOFtMSQCaUYMOeCNEwreqbGFScDv7xeez7A",
+                "type": "text",
+                "id": 0
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"estado\": \"SUSPENDED\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/users/actualizar-verificacion/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "users",
+                "actualizar-verificacion",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "id": 0,
+                  "key": "id",
+                  "value": "6aea7d018dafc46bb2c53500",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "VerificationInmovables",
+      "item": [
+        {
+          "name": "POST Crear solicitud de verificacion",
+          "request": {
+            "auth": {
+              "type": "inherit"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhZWE4MTZjOGRhZmM0NmJiMmM1MzUwMSIsImVtYWlsIjoiYW5kcmVzbG9wZXoxMjNAZ21haWwuY29tIiwidmVyaWZpY2FkbyI6dHJ1ZSwicm9sIjoidXN1YXJpbyIsImVzdGFkbyI6IkFDVElWRSIsImlhdCI6MTc5MzgxOTk5MiwiZXhwIjoxNzkzOTA2MzkyfQ.Tax7XN-oVVj2TlIUuygzfrhfi8lCutEejGH4QIwpJZ4",
+                "type": "text",
+                "id": 0
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"esDueño\": true,\r\n  \"documentoPropiedad\": \"Escritura\",\r\n  \"documentoUrl\": \"https://res.cloudinary.com/mi-nube/escritura-firmada.pdf\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/verificationInmovables/inmueble/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "verificationInmovables",
+                "inmueble",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "id": 0,
+                  "key": "id",
+                  "value": "6aea82af8dafc46bb2c53503",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET Ver mi solicitud",
+          "request": {
+            "auth": {
+              "type": "inherit"
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": " Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhZWE4MTZjOGRhZmM0NmJiMmM1MzUwMSIsImVtYWlsIjoiYW5kcmVzbG9wZXoxMjNAZ21haWwuY29tIiwidmVyaWZpY2FkbyI6dHJ1ZSwicm9sIjoidXN1YXJpbyIsImVzdGFkbyI6IkFDVElWRSIsImlhdCI6MTc5MzgxOTk5MiwiZXhwIjoxNzkzOTA2MzkyfQ.Tax7XN-oVVj2TlIUuygzfrhfi8lCutEejGH4QIwpJZ4",
+                "type": "text",
+                "id": 0
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/verificationInmovables/me",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "verificationInmovables",
+                "me"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PUT Editar solicitud",
+          "request": {
+            "auth": {
+              "type": "inherit"
+            },
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhZWE4MWI5OGRhZmM0NmJiMmM1MzUwMiIsImVtYWlsIjoiZWRnYXJhZG1pbjEyM0BnbWFpbC5jb20iLCJ2ZXJpZmljYWRvIjpmYWxzZSwicm9sIjoiYWRtaW4iLCJlc3RhZG8iOiJBQ1RJVkUiLCJpYXQiOjE3OTM4MjAwMjgsImV4cCI6MTc5MzkwNjQyOH0.TWMvs0M2zOFtMSQCaUYMOeCNEwreqbGFScDv7xeez7A",
+                "type": "text",
+                "id": 0
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"esDueño\": false,\r\n  \"documentoUrl\": \"https://res.cloudinary.com/mi-nube/nuevo-documento.pdf\",\r\n  \"autorizacion\": \"https://res.cloudinary.com/mi-nube/nueva-autorizacion.pdf\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/verificationInmovables/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "verificationInmovables",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "id": 0,
+                  "key": "id",
+                  "value": "6aebae494eb9d3ed055e6bc5",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET Todas las solicitudes",
+          "request": {
+            "auth": {
+              "type": "inherit"
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhZWE4MWI5OGRhZmM0NmJiMmM1MzUwMiIsImVtYWlsIjoiZWRnYXJhZG1pbjEyM0BnbWFpbC5jb20iLCJ2ZXJpZmljYWRvIjpmYWxzZSwicm9sIjoiYWRtaW4iLCJlc3RhZG8iOiJBQ1RJVkUiLCJpYXQiOjE3OTM4MjAwMjgsImV4cCI6MTc5MzkwNjQyOH0.TWMvs0M2zOFtMSQCaUYMOeCNEwreqbGFScDv7xeez7A",
+                "type": "text",
+                "id": 0
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/verificationInmovables",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "verificationInmovables"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PUT Cambiar estado",
+          "request": {
+            "auth": {
+              "type": "inherit"
+            },
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhZWE4MWI5OGRhZmM0NmJiMmM1MzUwMiIsImVtYWlsIjoiZWRnYXJhZG1pbjEyM0BnbWFpbC5jb20iLCJ2ZXJpZmljYWRvIjpmYWxzZSwicm9sIjoiYWRtaW4iLCJlc3RhZG8iOiJBQ1RJVkUiLCJpYXQiOjE3OTM4MjAwMjgsImV4cCI6MTc5MzkwNjQyOH0.TWMvs0M2zOFtMSQCaUYMOeCNEwreqbGFScDv7xeez7A",
+                "type": "text",
+                "id": 0
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"estado\": \"inactivo\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/verificationInmovables/:id/estado",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "verificationInmovables",
+                ":id",
+                "estado"
+              ],
+              "variable": [
+                {
+                  "id": 0,
+                  "key": "id",
+                  "value": "6aebae494eb9d3ed055e6bc5",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "DELETE Eliminar solicitud",
+          "request": {
+            "auth": {
+              "type": "inherit"
+            },
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhZWE4MWI5OGRhZmM0NmJiMmM1MzUwMiIsImVtYWlsIjoiZWRnYXJhZG1pbjEyM0BnbWFpbC5jb20iLCJ2ZXJpZmljYWRvIjpmYWxzZSwicm9sIjoiYWRtaW4iLCJlc3RhZG8iOiJBQ1RJVkUiLCJpYXQiOjE3OTM4MjAwMjgsImV4cCI6MTc5MzkwNjQyOH0.TWMvs0M2zOFtMSQCaUYMOeCNEwreqbGFScDv7xeez7A",
+                "type": "text",
+                "id": 0
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/verificationInmovables/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "verificationInmovables",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "id": 0,
+                  "key": "id",
+                  "value": "6aebae494eb9d3ed055e6bc5",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
