@@ -7,16 +7,15 @@ import Properties from '../models/Properties.js';
 // =========================================================
 export const likeProperty = async (req, res, next) => {
     try {
-        const { propertyId } = req.params;
         const userId = req.usuario.id;
 
         // Verificamos que el inmueble exista
-        const inmueble = await Properties.findById(propertyId).select('likes');
+        const inmueble = await Properties.findById(req.params.id).select('likes');
         if (!inmueble) return res.status(404).json({ error: 'El inmueble no existe' });
 
         try {
             // Intentamos crear el Like
-            await Likes.create({ userId, publicationId: propertyId });
+            await Likes.create({ userId, publicationId: req.params.id });
         } catch (error) {
             // Si el error es por índice duplicado (el usuario ya le dio like antes)
             if (error.code === 11000) {
@@ -27,7 +26,7 @@ export const likeProperty = async (req, res, next) => {
 
         // Incrementamos el contador en la propiedad
         const inmuebleActualizado = await Properties.findByIdAndUpdate(
-            propertyId, 
+            req.params.id, 
             { $inc: { likes: 1 } }, 
             { new: true, select: 'likes' }
         );
@@ -47,16 +46,15 @@ export const likeProperty = async (req, res, next) => {
 // =========================================================
 export const unlikeProperty = async (req, res, next) => {
     try {
-        const { propertyId } = req.params;
         const userId = req.usuario.id;
 
-        const inmueble = await Properties.findById(propertyId).select('likes');
+        const inmueble = await Properties.findById(req.params.id).select('likes');
         if (!inmueble) return res.status(404).json({ error: 'Inmueble no encontrado' });
 
         // Buscamos y eliminamos el registro de like
         const resultadoEliminacion = await Likes.findOneAndDelete({
             userId,
-            publicationId: propertyId
+            publicationId: req.params.id
         });
 
         if (!resultadoEliminacion) {
@@ -65,7 +63,7 @@ export const unlikeProperty = async (req, res, next) => {
 
         // Decrementamos el contador. Usamos Math.max(0) por seguridad para que nunca quede en negativo
         const inmuebleActualizado = await Properties.findByIdAndUpdate(
-            propertyId,
+            req.params.id,
             { $inc: { likes: -1 } }, 
             { new: true, select: 'likes' }
         );

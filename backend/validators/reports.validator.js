@@ -3,12 +3,12 @@ import { idSchema } from './globals.validator.js';
 
 export const crearReporteSchema = z.object({
     
-    usuarioReportado: z.string().regex(idSchema, { message: "ID de usuario reportado no válido" }),
-
-    asunto: z.string().regex(idSchema, { message: "ID de infracción no válido" }), 
-
+    usuarioReportado: z.string().length(24, { message: "ID de usuario reportado no válido" }),
     
-    publicacionReportada: z.string().regex(idSchema, { message: "ID de propiedad no válido" }).optional(),
+    asunto: z.string().length(24, { message: "ID de infracción no válido" }),
+    
+    publicacionReportada: z.string().length(24, { message: "ID de propiedad no válido" }).optional(),
+
 
     comentario: z.string().trim().min(1).max(500),
 

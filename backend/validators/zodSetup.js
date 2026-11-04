@@ -37,7 +37,7 @@ const customErrorMap = (issue, ctx) => {
     }
 
   // Si es cualquier otro error no mapeado, usar el de Zod por defecto
-    return { message: ctx.defaultError };
+    return { message: ctx?.defaultError || 'El valor introducido no es válido en el sistema' };
 };
 
 // Se ejecuta la configuración global en Zod

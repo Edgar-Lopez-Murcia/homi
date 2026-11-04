@@ -102,7 +102,6 @@ export const updateReportStatus = async (req, res, next) => {
 
 export const deleteReport = async (req, res, next) => {
     try {
-        // 🚨 Bug corregido: req.params -> req.params.id
         const eliminado = await Reports.findByIdAndDelete(req.params.id);
         
         if (!eliminado) return res.status(404).json({ error: 'Reporte no encontrado' });

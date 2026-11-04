@@ -9,11 +9,11 @@ export const infraccionSchema = z.object({
     gravedad: z.enum([
         'pequeña', 'leve', 'moderada', 'grave', 'critica'
     ], {
-        errorMap: () => ({message: "El tipo de gravedad proporcionado no corresponde a uno válido en el sistema"})
+        errorMap: (issue, ctx) => ({message: "El tipo de gravedad proporcionado no corresponde a uno válido en el sistema"})
     }),
 
-    diasSuspension: z.coerce.number().min(0).max(10000).optional(), 
-    multa: z.coerce.number().min(0).max(100000).optional()
+    diasSuspension: z.coerce.number().min(0).max(100000).optional(), 
+    multa: z.coerce.number().min(0).max(999999999).optional()
 });
 
 export const editarInfraccionSchema = infraccionSchema.partial();

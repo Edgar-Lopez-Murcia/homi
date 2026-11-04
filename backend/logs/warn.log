@@ -10,3 +10,6 @@
 [2026-11-02 17:21:24] WARN: Intento de acceso denegado: Petición sin token en la ruta /api/auth/perfil 
 [2026-11-02 17:44:21] WARN: Validación fallida en [PUT] /api/auth/cambiar-password - Errores: Debe introducir un texto válido 
 [2026-11-02 19:18:57] WARN: Propiedad ELIMINADA. ID: 6ae916cb6ab9f490e991bf9c - User: 6ae691a3ed9c02e0966c2f69 
+[2026-11-03 21:20:27] WARN: Intento de acceso denegado: Petición sin token en la ruta /api/likes/my-likes 
+[2026-11-03 21:35:00] WARN: Validación fallida en [POST] /api/owners - Errores: El número de documento debe contener solo dígitos y tener entre 3 y 12 caracteres, La fecha ingresada no es una fecha válida en el calendario, El valor introducido no es válido en el sistema 
+[2026-11-03 21:36:16] WARN: Validación fallida en [POST] /api/owners - Errores: El número de documento debe contener solo dígitos y tener entre 3 y 12 caracteres 

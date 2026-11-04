@@ -19,9 +19,9 @@ const router = express.Router();
 router.get('/my-likes', verificarToken, getMyLikedProperties);
 
 // POST — Dar like a un inmueble
-router.post('/:propertyId/like', verificarToken,validarObjectId('propertyId'), limitadorLikes, likeProperty);
+router.post('/:id/like', verificarToken,validarObjectId(), limitadorLikes, likeProperty);
 
 // DELETE — Quitar like a un inmueble
-router.delete('/:propertyId/unlike', verificarToken,validarObjectId('propertyId'), limitadorLikes, unlikeProperty);
+router.delete('/:id/unlike', verificarToken,validarObjectId(), limitadorLikes, unlikeProperty);
 
 export default router;
