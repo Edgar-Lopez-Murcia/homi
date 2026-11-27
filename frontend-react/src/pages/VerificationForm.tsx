@@ -1,18 +1,24 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext'; // <-- Importamos
 
 export default function VerificationForm() {
     const [documento, setDocumento] = useState('');
     const [telefono, setTelefono] = useState('');
     const navigate = useNavigate();
+    const { verifyUser } = useAuth(); // <-- Obtenemos la función
 
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
-        // Aquí iría la llamada a tu backend para guardar estos datos y cambiar el estado a "pendiente"
-        alert("Documentos enviados. Tu cuenta está en revisión.");
+        
+        // Simulamos que el backend aprueba la verificación inmediatamente
+        verifyUser(); 
+        
+        alert("¡Identidad verificada con éxito! Ya puedes publicar propiedades.");
         navigate('/dashboard');
     };
 
+    // ... (el resto del formulario se queda igual)
     return (
         <div className="container mx-auto p-8 max-w-2xl">
             <div className="bg-white p-8 rounded-2xl shadow-lg border border-gray-100">

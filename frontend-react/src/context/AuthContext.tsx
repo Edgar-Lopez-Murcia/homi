@@ -1,61 +1,61 @@
 import { createContext, useState, useContext } from 'react';
 import type { ReactNode } from 'react';
 
-// 1. Definimos qué datos tendrá nuestro usuario
 interface User {
     id: number;
     name: string;
     email: string;
     role: 'arrendador' | 'arrendatario';
+    isVerified: boolean; // <-- NUEVO CAMPO
 }
 
-// 2. Definimos qué cosas podrá hacer nuestro contexto
 interface AuthContextType {
     user: User | null;
-    login: (email: string) => void; // Simulamos login solo con email por ahora
+    login: (email: string) => void;
     logout: () => void;
+    verifyUser: () => void; // <-- NUEVA FUNCIÓN
 }
 
-// 3. Creamos el contexto
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
-// 4. Creamos el "Proveedor" (El que envuelve la app y da acceso a los datos)
 export function AuthProvider({ children }: { children: ReactNode }) {
     const [user, setUser] = useState<User | null>(null);
 
     const login = (email: string) => {
-    // 1. Extraemos la parte antes del @
-    const nombreExtraido = email.split('@')[0];
-    
-    // 2. Reemplazamos puntos o guiones bajos por espacios (ej: pepe.aurelio -> pepe aurelio)
-    const nombreConEspacios = nombreExtraido.replace(/[._]/g, ' ');
-    
-    // 3. Ponemos en mayúscula la primera letra de cada palabra
-    const nombreFormateado = nombreConEspacios
-        .split(' ')
-        .map(palabra => palabra.charAt(0).toUpperCase() + palabra.slice(1))
-        .join(' ');
+        const nombreExtraido = email.split('@')[0];
+        const nombreConEspacios = nombreExtraido.replace(/[._]/g, ' ');
+        const nombreFormateado = nombreConEspacios
+            .split(' ')
+            .map(palabra => palabra.charAt(0).toUpperCase() + palabra.slice(1))
+            .join(' ');
 
-    setUser({
-        id: 1,
-        name: nombreFormateado, 
-        email: email,
-        role: 'arrendatario' 
-    });
-};
+        setUser({
+            id: 1,
+            name: nombreFormateado,
+            email: email,
+            role: 'arrendatario',
+            isVerified: false // <-- Por defecto, nadie está verificado
+        });
+    };
 
     const logout = () => {
         setUser(null);
     };
 
+    // Nueva función para simular la verificación
+    const verifyUser = () => {
+        if (user) {
+            setUser({ ...user, isVerified: true });
+        }
+    };
+
     return (
-        <AuthContext.Provider value={{ user, login, logout }}>
+        <AuthContext.Provider value={{ user, login, logout, verifyUser }}>
             {children}
         </AuthContext.Provider>
     );
 }
 
-// 5. Creamos un Hook personalizado para usar el contexto fácilmente
 export function useAuth() {
     const context = useContext(AuthContext);
     if (!context) {
