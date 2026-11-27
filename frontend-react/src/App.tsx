@@ -2,6 +2,9 @@ import { Routes, Route } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Home from './pages/Home';
 import Login from './pages/Login';
+import Register from './pages/Register';
+import Dashboard from './pages/Dashboard';
+import VerificationForm from './pages/VerificationForm';
 import PropertyDetail from './pages/PropertyDetail'; // <-- Importamos la nueva página
 
 function App() {
@@ -12,7 +15,9 @@ function App() {
                 <Routes>
                     <Route path="/" element={<Home />} />
                     <Route path="/login" element={<Login />} />
-                    {/* Ruta dinámica para el detalle de la propiedad */}
+                    <Route path="/register" element={<Register />} />
+                    <Route path="/dashboard" element={<Dashboard />} />
+                    <Route path="/verificacion" element={<VerificationForm />} />
                     <Route path="/propiedad/:id" element={<PropertyDetail />} /> 
                 </Routes>
             </main>
