@@ -5,6 +5,7 @@ import Login from './pages/Login';
 import Register from './pages/Register';
 import Dashboard from './pages/Dashboard';
 import VerificationForm from './pages/VerificationForm';
+import AddProperty from './pages/AddProperty';
 import PropertyDetail from './pages/PropertyDetail'; // <-- Importamos la nueva página
 
 function App() {
@@ -19,6 +20,7 @@ function App() {
                     <Route path="/dashboard" element={<Dashboard />} />
                     <Route path="/verificacion" element={<VerificationForm />} />
                     <Route path="/propiedad/:id" element={<PropertyDetail />} /> 
+                    <Route path="/add-property" element={<AddProperty />} />
                 </Routes>
             </main>
         </div>

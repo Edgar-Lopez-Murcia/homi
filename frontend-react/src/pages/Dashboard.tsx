@@ -37,9 +37,12 @@ export default function Dashboard() {
                 <div className="bg-gray-50 p-6 rounded-2xl border border-gray-200 opacity-60">
                     <h2 className="text-xl font-bold text-gray-800 mb-4">Mis Propiedades</h2>
                     <p className="text-gray-600 mb-4">Aún no tienes propiedades publicadas.</p>
-                    <button disabled className="bg-gray-300 text-gray-500 font-bold py-2 px-6 rounded-lg cursor-not-allowed">
-                        Subir Propiedad (Requiere verificación)
-                    </button>
+                    <Link 
+                        to="/add-property"
+                        className="inline-block bg-sky-500 hover:bg-sky-600 text-white font-bold py-2 px-6 rounded-lg transition-colors"
+                    >
+                        Subir Propiedad
+                    </Link>
                 </div>
             </div>
         </div>
