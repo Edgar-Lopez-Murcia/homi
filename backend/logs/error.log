@@ -383,3 +383,47 @@ Error: No se encontró la ruta solicitada: /api/verificationInmovables/6aebae494
     at next (C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\router@2.2.0_supports-color@5.5.0\node_modules\router\index.js:276:14)
     at router.handle (C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\router@2.2.0_supports-color@5.5.0\node_modules\router\index.js:186:3)
     at router (C:\Users\MARTIN\Desktop\homi\backend\node_modules\.pnpm\router@2.2.0_supports-color@5.5.0\node_modules\router\index.js:60:12)
+[2026-12-01 21:42:28] ERROR: Error detectado: No se encontró la ruta solicitada: /api/productos No se encontró la ruta solicitada: /api/productos 
+Error: No se encontró la ruta solicitada: /api/productos
+    at file:///C:/Users/MARTIN/Desktop/frontend_homi/homi/backend/app.js:55:19
+    at Layer.handleRequest (C:\Users\MARTIN\Desktop\frontend_homi\homi\backend\node_modules\.pnpm\router@2.2.0_supports-color@5.5.0\node_modules\router\lib\layer.js:152:17)
+    at trimPrefix (C:\Users\MARTIN\Desktop\frontend_homi\homi\backend\node_modules\.pnpm\router@2.2.0_supports-color@5.5.0\node_modules\router\index.js:342:13)
+    at C:\Users\MARTIN\Desktop\frontend_homi\homi\backend\node_modules\.pnpm\router@2.2.0_supports-color@5.5.0\node_modules\router\index.js:297:9
+    at processParams (C:\Users\MARTIN\Desktop\frontend_homi\homi\backend\node_modules\.pnpm\router@2.2.0_supports-color@5.5.0\node_modules\router\index.js:582:12)
+    at next (C:\Users\MARTIN\Desktop\frontend_homi\homi\backend\node_modules\.pnpm\router@2.2.0_supports-color@5.5.0\node_modules\router\index.js:291:5)
+    at file:///C:/Users/MARTIN/Desktop/frontend_homi/homi/backend/node_modules/.pnpm/express-rate-limit@8.7.1_ex_fb8d086ec00486c6a52d9c4082c2bf60/node_modules/express-rate-limit/dist/index.mjs:1020:7
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async file:///C:/Users/MARTIN/Desktop/frontend_homi/homi/backend/node_modules/.pnpm/express-rate-limit@8.7.1_ex_fb8d086ec00486c6a52d9c4082c2bf60/node_modules/express-rate-limit/dist/index.mjs:836:5
+[2026-12-01 21:42:28] ERROR: Error detectado: No se encontró la ruta solicitada: /api/productos No se encontró la ruta solicitada: /api/productos 
+Error: No se encontró la ruta solicitada: /api/productos
+    at file:///C:/Users/MARTIN/Desktop/frontend_homi/homi/backend/app.js:55:19
+    at Layer.handleRequest (C:\Users\MARTIN\Desktop\frontend_homi\homi\backend\node_modules\.pnpm\router@2.2.0_supports-color@5.5.0\node_modules\router\lib\layer.js:152:17)
+    at trimPrefix (C:\Users\MARTIN\Desktop\frontend_homi\homi\backend\node_modules\.pnpm\router@2.2.0_supports-color@5.5.0\node_modules\router\index.js:342:13)
+    at C:\Users\MARTIN\Desktop\frontend_homi\homi\backend\node_modules\.pnpm\router@2.2.0_supports-color@5.5.0\node_modules\router\index.js:297:9
+    at processParams (C:\Users\MARTIN\Desktop\frontend_homi\homi\backend\node_modules\.pnpm\router@2.2.0_supports-color@5.5.0\node_modules\router\index.js:582:12)
+    at next (C:\Users\MARTIN\Desktop\frontend_homi\homi\backend\node_modules\.pnpm\router@2.2.0_supports-color@5.5.0\node_modules\router\index.js:291:5)
+    at file:///C:/Users/MARTIN/Desktop/frontend_homi/homi/backend/node_modules/.pnpm/express-rate-limit@8.7.1_ex_fb8d086ec00486c6a52d9c4082c2bf60/node_modules/express-rate-limit/dist/index.mjs:1020:7
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async file:///C:/Users/MARTIN/Desktop/frontend_homi/homi/backend/node_modules/.pnpm/express-rate-limit@8.7.1_ex_fb8d086ec00486c6a52d9c4082c2bf60/node_modules/express-rate-limit/dist/index.mjs:836:5
+[2026-12-01 21:42:33] ERROR: Error detectado: No se encontró la ruta solicitada: /api/productos No se encontró la ruta solicitada: /api/productos 
+Error: No se encontró la ruta solicitada: /api/productos
+    at file:///C:/Users/MARTIN/Desktop/frontend_homi/homi/backend/app.js:55:19
+    at Layer.handleRequest (C:\Users\MARTIN\Desktop\frontend_homi\homi\backend\node_modules\.pnpm\router@2.2.0_supports-color@5.5.0\node_modules\router\lib\layer.js:152:17)
+    at trimPrefix (C:\Users\MARTIN\Desktop\frontend_homi\homi\backend\node_modules\.pnpm\router@2.2.0_supports-color@5.5.0\node_modules\router\index.js:342:13)
+    at C:\Users\MARTIN\Desktop\frontend_homi\homi\backend\node_modules\.pnpm\router@2.2.0_supports-color@5.5.0\node_modules\router\index.js:297:9
+    at processParams (C:\Users\MARTIN\Desktop\frontend_homi\homi\backend\node_modules\.pnpm\router@2.2.0_supports-color@5.5.0\node_modules\router\index.js:582:12)
+    at next (C:\Users\MARTIN\Desktop\frontend_homi\homi\backend\node_modules\.pnpm\router@2.2.0_supports-color@5.5.0\node_modules\router\index.js:291:5)
+    at file:///C:/Users/MARTIN/Desktop/frontend_homi/homi/backend/node_modules/.pnpm/express-rate-limit@8.7.1_ex_fb8d086ec00486c6a52d9c4082c2bf60/node_modules/express-rate-limit/dist/index.mjs:1020:7
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async file:///C:/Users/MARTIN/Desktop/frontend_homi/homi/backend/node_modules/.pnpm/express-rate-limit@8.7.1_ex_fb8d086ec00486c6a52d9c4082c2bf60/node_modules/express-rate-limit/dist/index.mjs:836:5
+[2026-12-01 21:42:33] ERROR: Error detectado: No se encontró la ruta solicitada: /api/productos No se encontró la ruta solicitada: /api/productos 
+Error: No se encontró la ruta solicitada: /api/productos
+    at file:///C:/Users/MARTIN/Desktop/frontend_homi/homi/backend/app.js:55:19
+    at Layer.handleRequest (C:\Users\MARTIN\Desktop\frontend_homi\homi\backend\node_modules\.pnpm\router@2.2.0_supports-color@5.5.0\node_modules\router\lib\layer.js:152:17)
+    at trimPrefix (C:\Users\MARTIN\Desktop\frontend_homi\homi\backend\node_modules\.pnpm\router@2.2.0_supports-color@5.5.0\node_modules\router\index.js:342:13)
+    at C:\Users\MARTIN\Desktop\frontend_homi\homi\backend\node_modules\.pnpm\router@2.2.0_supports-color@5.5.0\node_modules\router\index.js:297:9
+    at processParams (C:\Users\MARTIN\Desktop\frontend_homi\homi\backend\node_modules\.pnpm\router@2.2.0_supports-color@5.5.0\node_modules\router\index.js:582:12)
+    at next (C:\Users\MARTIN\Desktop\frontend_homi\homi\backend\node_modules\.pnpm\router@2.2.0_supports-color@5.5.0\node_modules\router\index.js:291:5)
+    at file:///C:/Users/MARTIN/Desktop/frontend_homi/homi/backend/node_modules/.pnpm/express-rate-limit@8.7.1_ex_fb8d086ec00486c6a52d9c4082c2bf60/node_modules/express-rate-limit/dist/index.mjs:1020:7
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async file:///C:/Users/MARTIN/Desktop/frontend_homi/homi/backend/node_modules/.pnpm/express-rate-limit@8.7.1_ex_fb8d086ec00486c6a52d9c4082c2bf60/node_modules/express-rate-limit/dist/index.mjs:836:5
