@@ -14,7 +14,8 @@ interface PropertyCardProps {
 
 export default function PropertyCard({ property }: PropertyCardProps) {
     return (
-        <div className="group bg-white rounded-2xl overflow-hidden hover:shadow-2xl transition-all duration-300 border border-gray-100 relative">
+        <div className="group bg-white dark:bg-slate-800 rounded-2xl overflow-hidden hover:shadow-2xl 
+            transition-all duration-300 border border-gray-100 dark:border-slate-700 relative">
             
             <div className="relative h-64 overflow-hidden">
                 <img 
@@ -36,14 +37,14 @@ export default function PropertyCard({ property }: PropertyCardProps) {
                     {property.location}
                 </div>
                 
-                <h3 className="text-xl font-bold text-gray-800 mb-3 line-clamp-2 group-hover:text-sky-600 transition-colors">
+                <h3 className="text-xl font-bold text-gray-800 dark:text-white mb-3 line-clamp-2 group-hover:text-sky-600 transition-colors">
                     {property.title}
                 </h3>
                 
                 <div className="flex justify-between items-end mt-4 pt-4 border-t border-gray-100">
                     <div>
-                        <p className="text-sm text-gray-400 font-medium">Precio mensual</p>
-                        <p className="text-2xl font-extrabold text-sky-700">
+                        <p className="text-sm text-gray-400 dark:text-gray-400 font-medium">Precio mensual</p>
+                        <p className="text-2xl font-extrabold text-sky-700 dark:text-sky-400">
                             ${property.price.toLocaleString('es-CO')}
                         </p>
                     </div>

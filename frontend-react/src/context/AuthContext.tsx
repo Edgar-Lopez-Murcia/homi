@@ -1,6 +1,6 @@
 import { createContext, useState, useContext } from 'react';
 import type { ReactNode } from 'react';
-import { loginRequest, registerRequest } from '../services/authService';
+import { loginRequest, registerRequest } from '../services/auth.service';
 
 interface User {
     id: string;

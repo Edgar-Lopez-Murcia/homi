@@ -1,4 +1,4 @@
-import PropertyCard from '../components/PropertyCard';
+import PropertyCard from '../components/features/PropertyCard';
 import { useProperties } from '../context/PropertyContext';
 
 export default function Home() {
@@ -6,7 +6,7 @@ export default function Home() {
     const { properties } = useProperties();
 
     return (
-        <div className="container mx-auto p-8">
+        <div className="container mx-auto p-8 bg-gray-50 dark:bg-slate-900 min-h-screen">
             <h1 className="text-3xl font-bold text-sky-800 mb-6">
                 Encuentra tu próximo hogar
             </h1>

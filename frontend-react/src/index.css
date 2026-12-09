@@ -1,10 +1,25 @@
 @import "tailwindcss";
 
+/* 1. Definimos la variante oscura para Tailwind v4 */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* 2. Estilos base del cuerpo */
 body {
     background-color: #ffffff;
     color: #1a1a2e;
     overflow: auto;
+    transition: background-color 0.3s ease, color 0.3s ease;
 }
+
+/* 3. Estilos cuando el HTML tiene la clase 'dark' */
+html.dark body {
+    background-color: #0f172a; /* Azul pizarra muy oscuro */
+    color: #f8fafc; /* Blanco roto para el texto */
+}
+
+/* =========================================
+   ANIMACIONES Y UTILIDADES
+   ========================================= */
 
 /* Animación de la onda */
 @keyframes ripple-effect {
@@ -23,11 +38,8 @@ input:-webkit-autofill,
 input:-webkit-autofill:hover, 
 input:-webkit-autofill:focus, 
 input:-webkit-autofill:active {
-    /* Retrasa la animación del fondo del navegador 5000 segundos */
     -webkit-box-shadow: 0 0 0 1000px white inset !important;
-    /* Asegura que el texto se vea oscuro */
     -webkit-text-fill-color: #111827 !important; 
-    /* Mantiene tu borde azul al hacer foco */
     border-color: #2563eb !important; 
     transition: background-color 5000s ease-in-out 0s;
 }
@@ -43,7 +55,7 @@ body {
     overflow: hidden;
 }
 
-/* Personalizar la barra de scroll interna para que se vea más fina y elegante (opcional) */
+/* Personalizar la barra de scroll interna para que se vea más fina y elegante */
 .overflow-y-auto::-webkit-scrollbar {
     width: 6px;
 }
@@ -56,4 +68,12 @@ body {
 }
 .overflow-y-auto::-webkit-scrollbar-thumb:hover {
     background: #94a3b8;
+}
+
+/* 4. Ajuste para que la barra de scroll se vea bien en modo oscuro */
+html.dark .overflow-y-auto::-webkit-scrollbar-thumb {
+    background: #334155;
+}
+html.dark .overflow-y-auto::-webkit-scrollbar-thumb:hover {
+    background: #475569;
 }
