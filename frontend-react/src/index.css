@@ -1,27 +1,25 @@
 @import "tailwindcss";
 
-/* 1. Definimos la variante oscura para Tailwind v4 */
+/* 1. Variante oscura para Tailwind v4 */
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* 2. Estilos base del cuerpo */
+/* 2. Estilos base del cuerpo (Limpio, sin duplicados) */
 body {
     background-color: #ffffff;
     color: #1a1a2e;
-    overflow: auto;
+    overflow: auto; /* Permite scroll general en Home */
     transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-/* 3. Estilos cuando el HTML tiene la clase 'dark' */
 html.dark body {
-    background-color: #0f172a; /* Azul pizarra muy oscuro */
-    color: #f8fafc; /* Blanco roto para el texto */
+    background-color: #0f172a;
+    color: #f8fafc;
 }
 
 /* =========================================
    ANIMACIONES Y UTILIDADES
    ========================================= */
 
-/* Animación de la onda */
 @keyframes ripple-effect {
     to {
         transform: scale(4);
@@ -33,29 +31,42 @@ html.dark body {
     animation: ripple-effect 0.6s linear;
 }
 
-/* Hack para quitar el fondo grisáceo/azul del autocompletado de los navegadores */
+/* Hack de autocompletado con soporte para modo oscuro */
 input:-webkit-autofill,
 input:-webkit-autofill:hover, 
 input:-webkit-autofill:focus, 
 input:-webkit-autofill:active {
-    -webkit-box-shadow: 0 0 0 1000px white inset !important;
+    -webkit-box-shadow: 0 0 0 1000px #ffffff inset !important;
     -webkit-text-fill-color: #111827 !important; 
     border-color: #2563eb !important; 
     transition: background-color 5000s ease-in-out 0s;
 }
 
-.bg-grid-pattern {
-    background-color: #f8fafc;
-    background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
-    background-size: 24px 24px;
+/* En modo oscuro, el autocompletado se ve oscuro */
+html.dark input:-webkit-autofill,
+html.dark input:-webkit-autofill:hover, 
+html.dark input:-webkit-autofill:focus, 
+html.dark input:-webkit-autofill:active {
+    -webkit-box-shadow: 0 0 0 1000px #1e293b inset !important;
+    -webkit-text-fill-color: #ffffff !important; 
+    border-color: #0ea5e9 !important;
 }
 
-/* Ocultar la barra de scroll del cuerpo principal pero mantener la funcionalidad */
+/* =========================================
+   SCROLLBAR PERSONALIZADA
+   ========================================= */
+
+/* Ocultamos la barra de scroll del body y la ponemos en contenedores internos */
 body {
-    overflow: hidden;
+    scrollbar-width: thin;
+    scrollbar-color: #cbd5e1 transparent;
 }
 
-/* Personalizar la barra de scroll interna para que se vea más fina y elegante */
+html.dark body {
+    scrollbar-color: #334155 transparent;
+}
+
+/* Estilos para la barra de scroll interna (ej: panel derecho del Login/Registro) */
 .overflow-y-auto::-webkit-scrollbar {
     width: 6px;
 }
@@ -70,7 +81,6 @@ body {
     background: #94a3b8;
 }
 
-/* 4. Ajuste para que la barra de scroll se vea bien en modo oscuro */
 html.dark .overflow-y-auto::-webkit-scrollbar-thumb {
     background: #334155;
 }

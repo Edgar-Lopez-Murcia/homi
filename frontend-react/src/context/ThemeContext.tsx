@@ -12,12 +12,19 @@ const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
     const [theme, setTheme] = useState<Theme>(() => {
-        const savedTheme = localStorage.getItem('homi-theme');
-        return (savedTheme as Theme) || 'light';
+        // 1. Leer de localStorage
+        const savedTheme = localStorage.getItem('homi-theme') as Theme | null;
+        if (savedTheme) return savedTheme;
+        
+        // 2. Si no hay nada, usar la preferencia del sistema
+        if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            return 'dark';
+        }
+        
+        return 'light';
     });
 
     useEffect(() => {
-        // ¡AQUÍ ESTÁ LA MAGIA! Modificamos la etiqueta <html>
         const root = window.document.documentElement;
         if (theme === 'dark') {
             root.classList.add('dark');

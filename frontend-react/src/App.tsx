@@ -1,12 +1,14 @@
 import { Routes, Route, useLocation } from 'react-router-dom';
+import { Suspense, lazy } from 'react';
 import Navbar from './components/layout/Navbar';
-import Home from './pages/Home';
-import Login from './pages/Login';
-import Register from './pages/Register';
-import Dashboard from './pages/Dashboard';
-import VerificationForm from './pages/VerificationForm';
-import AddProperty from './pages/AddProperty';
-import PropertyDetail from './pages/PropertyDetail';
+import { LoadingScreen } from './components/ui/LoadingScreen';
+const Home = lazy(() => import('./pages/Home'));
+const Login = lazy(() => import('./pages/Login'));
+const Register = lazy(() => import('./pages/Register'));
+const Dashboard = lazy(() => import('./pages/Dashboard'));
+const VerificationForm = lazy(() => import('./pages/VerificationForm'));
+const AddProperty = lazy(() => import('./pages/AddProperty'));
+const PropertyDetail = lazy(() => import('./pages/PropertyDetail'));
 
 function App() {
     // 1. Obtenemos la ruta actual
@@ -23,15 +25,17 @@ function App() {
             {showNavbar && <Navbar />}
             
             <main>
-                <Routes>
-                    <Route path="/" element={<Home />} />
-                    <Route path="/login" element={<Login />} />
-                    <Route path="/register" element={<Register />} />
-                    <Route path="/dashboard" element={<Dashboard />} />
-                    <Route path="/verificacion" element={<VerificationForm />} />
-                    <Route path="/propiedad/:id" element={<PropertyDetail />} /> 
-                    <Route path="/add-property" element={<AddProperty />} />
-                </Routes>
+                <Suspense fallback={<LoadingScreen />}>
+                    <Routes>
+                        <Route path="/" element={<Home />} />
+                        <Route path="/login" element={<Login />} />
+                        <Route path="/register" element={<Register />} />
+                        <Route path="/dashboard" element={<Dashboard />} />
+                        <Route path="/verificacion" element={<VerificationForm />} />
+                        <Route path="/propiedad/:id" element={<PropertyDetail />} /> 
+                        <Route path="/add-property" element={<AddProperty />} />
+                    </Routes>
+                </Suspense>
             </main>
         </div>
     );
