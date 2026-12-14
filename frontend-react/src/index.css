@@ -1,89 +1,53 @@
 @import "tailwindcss";
 
-/* 1. Variante oscura para Tailwind v4 */
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* 2. Estilos base del cuerpo (Limpio, sin duplicados) */
+:root {
+    --homi-bg: #ffffff;
+    --homi-fg: #0b132b;
+    color-scheme: light;
+}
+
+.dark {
+    --homi-bg: #020617;
+    --homi-fg: #f1f7ff;
+    color-scheme: dark;
+}
+
+html {
+    scroll-behavior: auto;
+}
+
 body {
-    background-color: #ffffff;
-    color: #1a1a2e;
-    overflow: auto; /* Permite scroll general en Home */
-    transition: background-color 0.3s ease, color 0.3s ease;
+    margin: 0;
+    background: var(--homi-bg);
+    color: var(--homi-fg);
+    transition: background-color 0.4s ease, color 0.4s ease;
+    -webkit-font-smoothing: antialiased;
 }
 
-html.dark body {
-    background-color: #0f172a;
-    color: #f8fafc;
-}
-
-/* =========================================
-   ANIMACIONES Y UTILIDADES
-   ========================================= */
-
-@keyframes ripple-effect {
-    to {
-        transform: scale(4);
-        opacity: 0;
-    }
-}
-
-.animate-ripple {
-    animation: ripple-effect 0.6s linear;
-}
-
-/* Hack de autocompletado con soporte para modo oscuro */
 input:-webkit-autofill,
 input:-webkit-autofill:hover, 
 input:-webkit-autofill:focus, 
 input:-webkit-autofill:active {
-    -webkit-box-shadow: 0 0 0 1000px #ffffff inset !important;
-    -webkit-text-fill-color: #111827 !important; 
-    border-color: #2563eb !important; 
+    -webkit-box-shadow: 0 0 0 1000px var(--homi-bg) inset !important;
+    -webkit-text-fill-color: var(--homi-fg) !important; 
     transition: background-color 5000s ease-in-out 0s;
 }
 
-/* En modo oscuro, el autocompletado se ve oscuro */
-html.dark input:-webkit-autofill,
-html.dark input:-webkit-autofill:hover, 
-html.dark input:-webkit-autofill:focus, 
-html.dark input:-webkit-autofill:active {
-    -webkit-box-shadow: 0 0 0 1000px #1e293b inset !important;
-    -webkit-text-fill-color: #ffffff !important; 
-    border-color: #0ea5e9 !important;
+::-webkit-scrollbar {
+    width: 8px;
 }
 
-/* =========================================
-   SCROLLBAR PERSONALIZADA
-   ========================================= */
-
-/* Ocultamos la barra de scroll del body y la ponemos en contenedores internos */
-body {
-    scrollbar-width: thin;
-    scrollbar-color: #cbd5e1 transparent;
-}
-
-html.dark body {
-    scrollbar-color: #334155 transparent;
-}
-
-/* Estilos para la barra de scroll interna (ej: panel derecho del Login/Registro) */
-.overflow-y-auto::-webkit-scrollbar {
-    width: 6px;
-}
-.overflow-y-auto::-webkit-scrollbar-track {
+::-webkit-scrollbar-track {
     background: transparent;
 }
-.overflow-y-auto::-webkit-scrollbar-thumb {
+
+::-webkit-scrollbar-thumb {
     background: #cbd5e1;
     border-radius: 10px;
 }
-.overflow-y-auto::-webkit-scrollbar-thumb:hover {
-    background: #94a3b8;
-}
 
-html.dark .overflow-y-auto::-webkit-scrollbar-thumb {
+.dark ::-webkit-scrollbar-thumb {
     background: #334155;
-}
-html.dark .overflow-y-auto::-webkit-scrollbar-thumb:hover {
-    background: #475569;
 }
