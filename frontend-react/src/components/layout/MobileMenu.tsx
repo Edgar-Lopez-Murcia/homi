@@ -1,20 +1,16 @@
 import { useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence, useReducedMotion, type Variants } from 'framer-motion';
-import { LogOut, ChevronRight, UserRound, type LucideIcon } from 'lucide-react';
+import { LogOut, ChevronRight, UserRound } from 'lucide-react';
 
-export interface MobileMenuItem {
-    label: string;
-    route: string;
-    icon: LucideIcon;
-    group: 'main' | 'auth';
-}
+import { isRouteActive, type NavigationItem } from './navigation';
 
 interface MobileMenuProps {
     isOpen: boolean;
+    layerActive: boolean;
     onClose: () => void;
     onExitComplete: () => void;
-    items: MobileMenuItem[];
+    items: NavigationItem[];
     isDark: boolean;
     user: {
         name: string;
@@ -34,10 +30,6 @@ const FOCUSABLE_SELECTOR = [
 
 const PANEL_EASE = [0.22, 1, 0.36, 1] as const;
 
-export function isRouteActive(pathname: string, route: string): boolean {
-    return pathname === route || (route !== '/' && pathname.startsWith(`${route}/`));
-}
-
 function getInitials(name: string): string {
     return name
         .trim()
@@ -50,6 +42,7 @@ function getInitials(name: string): string {
 
 export default function MobileMenu({
     isOpen,
+    layerActive,
     onClose,
     onExitComplete,
     items,
@@ -66,18 +59,14 @@ export default function MobileMenu({
     const mainItems = items.filter((item) => item.group === 'main');
     const authItems = items.filter((item) => item.group === 'auth');
 
-    // Bloqueo del desplazamiento y gestión del foco.
+    const initials = user ? getInitials(user.name) : '';
+
+    // Mantener el bloqueo y el foco hasta que termine la animación de salida.
     useEffect(() => {
-        if (!isOpen) return;
+        if (!layerActive) return;
 
-        const previousFocus =
-            document.activeElement instanceof HTMLElement
-                ? document.activeElement
-                : null;
-
-        const previousOverflow = document.body.style.overflow;
-        const previousOverscroll =
-            document.body.style.overscrollBehavior;
+        const previousFocus = document.activeElement;
+        const { overflow, overscrollBehavior } = document.body.style;
 
         document.body.style.overflow = 'hidden';
         document.body.style.overscrollBehavior = 'none';
@@ -134,23 +123,15 @@ export default function MobileMenu({
         return () => {
             cancelAnimationFrame(focusFrame);
 
-            window.removeEventListener(
-                'keydown',
-                handleKeyDown,
-            );
+            window.removeEventListener('keydown', handleKeyDown);
+            document.body.style.overflow = overflow;
+            document.body.style.overscrollBehavior = overscrollBehavior;
 
-            document.body.style.overflow = previousOverflow;
-            document.body.style.overscrollBehavior =
-                previousOverscroll;
-
-            if (
-                previousFocus?.isConnected &&
-                previousFocus.getClientRects().length > 0
-            ) {
+            if (previousFocus instanceof HTMLElement && previousFocus.getClientRects().length) {
                 previousFocus.focus({ preventScroll: true });
             }
         };
-    }, [isOpen, onClose]);
+    }, [layerActive, onClose]);
 
     const duration = (seconds: number) => reduceMotion ? 0 : seconds;
     const eased = (seconds: number) => ({ duration: duration(seconds), ease: PANEL_EASE });
@@ -243,40 +224,25 @@ export default function MobileMenu({
                         tabIndex={-1}
                         variants={panelVariants}
                         drag={reduceMotion ? false : 'x'}
-                        dragConstraints={{
-                            left: 0,
-                            right: 0,
-                        }}
-                        dragElastic={{
-                            left: 0,
-                            right: 0.35,
-                        }}
+                        dragConstraints={{ left: 0, right: 0 }}
+                        dragElastic={{ left: 0, right: 0.35 }}
                         dragMomentum={false}
-                        onDragEnd={(_, info) => {
-                            if (
-                                info.offset.x > 85 ||
-                                (
-                                    info.offset.x > 20 &&
-                                    info.velocity.x > 550
-                                )
-                            ) {onClose();}
+                        onDragEnd={(_, { offset, velocity }) => {
+                            if (offset.x > 85 || (offset.x > 20 && velocity.x > 550)) onClose();
                         }}
                         className={`absolute inset-y-0 right-0 z-10 flex h-[100dvh] w-[78%] max-w-[390px] flex-col overflow-hidden rounded-tr-none rounded-br-none shadow-[-16px_0_60px_rgba(15,23,42,0.14)] outline-none transition-colors duration-300 motion-reduce:transition-none ${isDark ? 'bg-[#020617] text-slate-100' : 'bg-white text-slate-800'}`}
                         style={{
                             touchAction: 'pan-y',
                             borderTopRightRadius: 0,
                             borderBottomRightRadius: 0,
-                            paddingTop:
-                                'calc(5rem + env(safe-area-inset-top))',
-                            paddingBottom:
-                                'max(1rem, env(safe-area-inset-bottom))',
-                            paddingRight:
-                                'env(safe-area-inset-right)',
+                            paddingTop: 'calc(5rem + env(safe-area-inset-top))',
+                            paddingBottom: 'max(1rem, env(safe-area-inset-bottom))',
+                            paddingRight: 'env(safe-area-inset-right)',
                         }}
                     >
                         <motion.div
                             variants={contentVariants}
-                            className="flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain px-4 pb-2 sm:px-5 [scrollbar-width:thin]"
+                            className="flex min-h-0 flex-1 flex-col overflow-y-auto touch-pan-y overscroll-contain px-4 pb-2 sm:px-5 [scrollbar-width:thin]"
                         >
                             {user && (
                                 <>
@@ -287,9 +253,9 @@ export default function MobileMenu({
                                         <div
                                             className={`mb-3 grid h-12 w-12 place-items-center rounded-full ${isDark ? 'bg-sky-500/15 text-sky-400' : 'bg-sky-50 text-sky-600'}`}
                                         >
-                                            {getInitials(user.name) ? (
+                                            {initials ? (
                                                 <span className="text-base font-semibold">
-                                                    {getInitials(user.name)}
+                                                    {initials}
                                                 </span>
                                             ) : (
                                                 <UserRound
@@ -350,9 +316,10 @@ export default function MobileMenu({
                                             >
                                                 <Link
                                                     to={item.route}
+                                                    draggable={false}
                                                     onClick={onClose}
                                                     aria-current={active ? 'page' : undefined}
-                                                    className={`relative isolate flex min-h-[48px] items-center gap-3 overflow-hidden rounded-xl px-3 py-2.5 text-sm font-medium transition-colors duration-200 ${focusRing} focus-visible:ring-sky-500 ${active ? isDark ? 'text-sky-400' : 'text-sky-700' : isDark ? 'text-slate-300 hover:bg-white/5 hover:text-white' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'}`}
+                                                    className={`relative isolate flex min-h-[48px] items-center gap-3 overflow-hidden rounded-xl px-3 py-2.5 text-sm font-medium transition-colors duration-200 motion-reduce:transition-none ${focusRing} focus-visible:ring-sky-500 ${active ? isDark ? 'text-sky-400' : 'text-sky-700' : isDark ? 'text-slate-300 hover:bg-white/5 hover:text-white' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'}`}
                                                 >
                                                     {active && (
                                                         <motion.span
@@ -445,9 +412,10 @@ export default function MobileMenu({
                                                 >
                                                     <Link
                                                         to={item.route}
+                                                        draggable={false}
                                                         onClick={onClose}
                                                         aria-current={active ? 'page' : undefined}
-                                                        className={`flex min-h-[46px] items-center justify-center gap-2.5 rounded-xl px-3 py-2.5 text-center text-sm font-semibold transition-colors ${focusRing} focus-visible:ring-sky-500 ${primary ? 'bg-sky-600 text-white hover:bg-sky-700' : isDark ? 'bg-white/5 text-slate-200 hover:bg-white/10' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}`}
+                                                        className={`flex min-h-[46px] items-center justify-center gap-2.5 rounded-xl px-3 py-2.5 text-center text-sm font-semibold transition-colors motion-reduce:transition-none ${focusRing} focus-visible:ring-sky-500 ${primary ? 'bg-sky-600 text-white hover:bg-sky-700' : isDark ? 'bg-white/5 text-slate-200 hover:bg-white/10' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}`}
                                                     >
                                                         <Icon
                                                             size={18}
@@ -484,7 +452,7 @@ export default function MobileMenu({
                                             onClose();
                                         }}
                                         whileTap={tap(0.97)}
-                                        className={`flex min-h-[48px] w-full items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium transition-colors ${focusRing} focus-visible:ring-red-500 ${isDark ? 'text-red-400 hover:bg-red-500/10' : 'text-red-600 hover:bg-red-50'}`}
+                                        className={`flex min-h-[48px] w-full items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium transition-colors motion-reduce:transition-none ${focusRing} focus-visible:ring-red-500 ${isDark ? 'text-red-400 hover:bg-red-500/10' : 'text-red-600 hover:bg-red-50'}`}
                                     >
                                         <LogOut
                                             size={20}
