@@ -98,6 +98,7 @@ const NIMBUS_CSS = `
 
 const VERT = `attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}`
 const FRAG = `precision highp float;
+uniform float uShowPill;
 uniform vec2 uRes;uniform float uDpr;uniform float uTime;uniform vec4 uPill;
 uniform vec4 uBlob[6];uniform float uSy[6];uniform vec4 uRip[6];uniform vec3 uMouse;uniform float uDark;uniform float uAmb;
 float sdRB(vec2 p,vec2 b,float r){vec2 q=abs(p)-b+r;return length(max(q,0.))+min(max(q.x,q.y),0.)-r;}
@@ -110,7 +111,13 @@ float waves(vec2 p){float w=0.;
  for(int i=0;i<6;i++){vec4 R=uRip[i];if(R.w>0.){float x=length(p-R.xy)-R.z*240.;w+=R.w*exp(-R.z*1.7)*sin(x*.3)*exp(-x*x/700.);}}
  vec2 m=p-uMouse.xy;w+=uMouse.z*3.6*exp(-dot(m,m)/1000.);
  w+=uAmb*(sin(p.x*.05+uTime*1.2)*.45+sin(p.x*.13-uTime*.85+p.y*.2)*.25);return w;}
-float H(vec2 p){float dp=pillD(p);return lens(dp,uPill.w*.36)*2.4+lens(dropD(p),11.)*7.5+waves(p)*smoothstep(0.,7.,-dp);}
+float H(vec2 p){
+    float dp = pillD(p);
+
+    return lens(dp,uPill.w*.36)*2.4*uShowPill
+        + lens(dropD(p),11.)*7.5
+        + waves(p)*smoothstep(0.,7.,-dp);
+}
 float caus(vec2 p,float t){vec2 q=p;float c=0.;for(int i=0;i<3;i++){q+=vec2(sin(q.y*1.1+t),cos(q.x*1.3-t*.7))*.6;c+=1./(1.+16.*abs(sin(q.x)*sin(q.y)));}return c/3.;}
 void main(){
  vec2 p=vec2(gl_FragCoord.x,uRes.y*uDpr-gl_FragCoord.y)/uDpr;
@@ -124,8 +131,7 @@ void main(){
  float pm=smoothstep(1.,-1.,dp);float dm=smoothstep(1.,-1.,dd)*smoothstep(1.,-2.,dp);
  float sh=smoothstep(9.,-9.,dropD(p-vec2(0.,5.)))*(1.-dm)*pm*(.11+.07*uDark);
  vec3 c=vec3(0.,.14,.36)*sh;float a=sh;
- float pa=clamp(pm*(fres*.5+spec*.9+spec2),0.,1.);
- c=mix(vec3(1.),irid,.5*fres)*pa+c*(1.-pa);a=pa+a*(1.-pa);
+ float pa=clamp(pm*(fres*.5+spec*.9+spec2)*uShowPill,0.,1.); c=mix(vec3(1.),irid,.5*fres)*pa+c*(1.-pa);a=pa+a*(1.-pa);
  float th=lens(dd,11.);
  float cs=caus((p+n.xy*th*18.)*.085,uTime*.9);
  vec3 tint=mix(vec3(.80,.95,1.),vec3(.55,.82,1.),uDark);
@@ -196,7 +202,19 @@ function initGL(canvas: HTMLCanvasElement) {
     gl.enableVertexAttribArray(loc)
     gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0)
     const u: Record<string, WebGLUniformLocation | null> = {}
-    for (const n of ["uRes", "uDpr", "uTime", "uPill", "uBlob", "uSy", "uRip", "uMouse", "uDark", "uAmb"]) u[n] = gl.getUniformLocation(p, n)
+    for (const n of [
+        "uRes",
+        "uDpr",
+        "uTime",
+        "uPill",
+        "uBlob",
+        "uSy",
+        "uRip",
+        "uMouse",
+        "uDark",
+        "uAmb",
+        "uShowPill"
+    ]) u[n] = gl.getUniformLocation(p, n)
     return { gl, u }
 }
 
@@ -228,6 +246,9 @@ export function LiquidNavbar({
     const darkRef = React.useRef(dark)
     darkRef.current = dark
 
+    const borderRef = React.useRef(border)
+    borderRef.current = border
+
     const draw = React.useCallback(() => {
         const s = st.current
         const T = s.t
@@ -256,6 +277,12 @@ export function LiquidNavbar({
             g.uniform3f(u.uMouse, s.mouse.x, s.mouse.y, s.mouse.s)
             g.uniform1f(u.uDark, darkRef.current)
             g.uniform1f(u.uAmb, s.reduce ? 0 : 1)
+
+            g.uniform1f(
+                u.uShowPill,
+                borderRef.current === "none" ? 0 : 1
+            )
+
             g.clearColor(0, 0, 0, 0)
             g.clear(g.COLOR_BUFFER_BIT)
             g.drawArrays(g.TRIANGLES, 0, 3)

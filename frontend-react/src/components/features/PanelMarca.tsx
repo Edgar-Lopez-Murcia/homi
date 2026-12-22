@@ -4,7 +4,7 @@ import { useTheme } from "../../context/ThemeContext";
 
 const COLORES_GRADIENTE = {
     light: { color1: "#007fff", color2: "#ffffff", color3: "#befff5" },
-    dark: { color1: "#1e293b", color2: "#0f172a", color3: "#0284c7" }, // slate-800, slate-900, sky-600
+    dark: { color1: "#020617", color2: "#0f172a", color3: "#0973ff" }, // slate-800, slate-900, sky-600
 } as const;
 
 const ENLACES_PIE = [
@@ -21,7 +21,7 @@ export function PanelMarca() {
     const colores = theme === "light" ? COLORES_GRADIENTE.light : COLORES_GRADIENTE.dark;
 
     return (
-        <aside className="hidden lg:flex lg:w-[60%] h-full flex-col justify-between p-12 lg:p-16 bg-white dark:bg-slate-900 relative overflow-hidden">
+        <aside className="hidden lg:flex lg:w-[60%] h-full flex-col justify-between p-12 lg:p-16 bg-transparent relative overflow-hidden">
             {fondoListo && (
                 <div
                     aria-hidden="true"

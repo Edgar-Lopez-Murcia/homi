@@ -41,7 +41,6 @@ export default function Register() {
         setForm((previo) => ({
             ...previo,
             [campo]: value,
-            // Al cambiar de departamento el municipio anterior deja de ser válido.
             ...(campo === "departamento" && { municipio: "" }),
         }));
         setErrores((previo) => ({ ...previo, [campo]: undefined }));
@@ -82,15 +81,18 @@ export default function Register() {
     }
 
     return (
-        <div className="h-screen w-full flex bg-white dark:bg-slate-900 overflow-hidden">
+        <div className="h-screen w-full flex bg-white dark:bg-[#020617] overflow-hidden">
+            
+            {/* --- PANEL IZQUIERDO --- */}
             <PanelMarca />
 
-            <main className="w-full lg:w-[40%] h-full overflow-y-auto bg-white dark:bg-slate-900 flex items-start justify-center p-6 sm:p-12 border-gray-200 dark:border-slate-700 shadow-[-10px_0_15px_-3px_rgba(0,0,0,0.02)] relative z-20">
+            {/* --- PANEL DERECHO --- */}
+            <main className="w-full lg:w-[40%] h-full overflow-y-auto bg-white dark:bg-[#020617] flex items-start justify-center p-6 sm:p-12 border-l border-gray-200 dark:border-neutral-800 relative z-20">
                 <div className="w-full max-w-sm flex flex-col gap-5 mt-0 mb-8">
                     <button
                         type="button"
                         onClick={() => navegar(-1)}
-                        className="flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400 hover:text-black dark:hover:text-white transition-colors w-fit mb-2"
+                        className="flex items-center gap-2 text-sm text-gray-500 dark:text-neutral-400 hover:text-black dark:hover:text-white transition-colors w-fit mb-2"
                     >
                         <svg aria-hidden="true" className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
@@ -102,7 +104,7 @@ export default function Register() {
                         <h1 className="text-2xl font-extrabold tracking-tight mb-1 text-gray-900 dark:text-white">
                             Crea tu cuenta<span className="text-black dark:text-white">.</span>
                         </h1>
-                        <p className="text-gray-500 dark:text-gray-400 text-sm">
+                        <p className="text-gray-500 dark:text-neutral-400 text-sm">
                             Regístrate para empezar a buscar o publicar.
                         </p>
                     </section>
@@ -136,7 +138,7 @@ export default function Register() {
                             />
                         </Campo>
 
-                        <div className="flex flex-col gap-5 pt-2 border-t border-gray-200 dark:border-slate-700">
+                        <div className="flex flex-col gap-5 pt-2 border-t border-gray-200 dark:border-neutral-800">
                             <CampoPassword
                                 etiqueta="Contraseña"
                                 nombre="password"
@@ -164,7 +166,7 @@ export default function Register() {
                             />
                         </div>
 
-                        <div className="flex flex-col gap-5 pt-2 border-t border-gray-200 dark:border-slate-700">
+                        <div className="flex flex-col gap-5 pt-2 border-t border-gray-200 dark:border-neutral-800">
                             <Campo etiqueta="Departamento" nombre="departamento" error={errores.departamento}>
                                 <select
                                     id="departamento"
@@ -223,11 +225,11 @@ export default function Register() {
                         )}
                     </form>
 
-                    <p className="text-sm text-gray-500 dark:text-gray-400 text-center mt-1">
+                    <p className="text-sm text-gray-500 dark:text-neutral-400 text-center mt-1">
                         ¿Ya tienes una cuenta?{" "}
                         <Link
                             to="/login"
-                            className="font-semibold text-gray-900 dark:text-white underline hover:text-gray-600 dark:hover:text-gray-300"
+                            className="font-semibold text-gray-900 dark:text-white underline hover:text-gray-600 dark:hover:text-neutral-300"
                         >
                             Inicia sesión
                         </Link>

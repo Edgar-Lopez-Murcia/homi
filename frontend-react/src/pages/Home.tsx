@@ -5,7 +5,7 @@ export default function Home() {
     const { properties } = useProperties();
 
     return (
-        <div className="container mx-auto p-8 bg-gray-50 dark:bg-slate-900 min-h-screen pt-24">
+        <div className="container mx-auto p-8 min-h-screen min-h-screen pt-24">
             <h1 className="text-3xl font-bold text-sky-800 dark:text-sky-400 mb-6">
                 Encuentra tu próximo hogar
             </h1>
