@@ -1,6 +1,7 @@
 import { GradFlow } from "gradflow";
 import { useDelayedRender } from "../../hooks/useDelayedRender";
 import { useTheme } from "../../context/ThemeContext";
+import { Logo } from '../ui/Logo';
 
 const COLORES_GRADIENTE = {
     light: { color1: "#007fff", color2: "#ffffff", color3: "#befff5" },
@@ -34,23 +35,7 @@ export function PanelMarca() {
                 </div>
             )}
 
-            <div className="relative z-10 flex items-center gap-2 text-gray-900 dark:text-white font-bold text-2xl tracking-tight">
-                <svg
-                    aria-hidden="true"
-                    className="w-8 h-8 text-black dark:text-white"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                    strokeWidth="2.5"
-                >
-                    <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"
-                    />
-                </svg>
-                Homi<span className="text-black dark:text-white">.</span>
-            </div>
+            <Logo className="relative z-10 w-28" />
 
             <div className="relative z-10">
                 <h2 className="text-4xl font-bold text-gray-900 dark:text-white leading-tight mb-4">

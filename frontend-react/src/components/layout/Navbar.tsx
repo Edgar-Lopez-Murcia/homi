@@ -9,6 +9,7 @@ import { LiquidNavbar, type LiquidNavItem } from '../ui/LiquidNavbar';
 import MobileMenu from './MobileMenu';
 import { PUBLIC_ITEMS, AUTHENTICATED_ITEMS, isRouteActive } from './navigation';
 import { useMediaQuery } from '../../hooks/useMediaQuery';
+import { Logo } from '../ui/Logo';
 
 const SHRINK_AFTER_PX = 50;
 const SCROLL_TOLERANCE_PX = 8;
@@ -227,10 +228,9 @@ export default function Navbar() {
                         aria-hidden={mobileLayerActive || undefined}
                         className={`relative z-10 flex items-center gap-2 text-2xl font-bold tracking-tighter text-gray-900 dark:text-white transition-opacity duration-300 ${mobileLayerActive ? 'invisible opacity-0 pointer-events-none' : 'opacity-100 pointer-events-auto'}`}
                     >
-                        Homi
-                        <span className="text-sky-500">.</span>
+                        <Logo className="w-[84px]" />
                     </Link>
-
+                    
                     {isDesktop && (
                         <div className="hidden flex-1 items-center justify-center lg:flex">
                             <LiquidNavbar

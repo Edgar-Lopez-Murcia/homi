@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { Logo } from './Logo';
 
 export function LoadingScreen() {
     return (
@@ -25,15 +26,7 @@ export function LoadingScreen() {
                     animate={{ y: [0, -5, 0] }}
                     transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
                 >
-                    <svg 
-                        className="w-8 h-8 text-sky-600 dark:text-sky-400" 
-                        fill="none" 
-                        stroke="currentColor" 
-                        viewBox="0 0 24 24" 
-                        strokeWidth="2"
-                    >
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
-                    </svg>
+                    <Logo variante="compacto" className="w-8" />
                 </motion.div>
             </div>
 
@@ -44,7 +37,7 @@ export function LoadingScreen() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.2 }}
             >
-                Homi<span className="text-sky-600">.</span>
+                Cargando
             </motion.h2>
             
             <motion.p 
