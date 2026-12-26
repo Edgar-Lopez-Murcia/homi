@@ -5,12 +5,17 @@
 :root {
     --homi-bg: #ffffff;
     --homi-fg: #0b132b;
+    --fondo-brillo: #f0f6ff;
+    --fondo-suave: #e1ecff;
+    --fondo-medio: #cddeff;
+    --fondo-acento: #b4cbfa;
     color-scheme: light;
 }
 
 .dark {
     --homi-bg: #020617;
     --homi-fg: #f1f7ff;
+    --fondo-azul: #020f35;
     color-scheme: dark;
 }
 
@@ -20,20 +25,106 @@ html {
 
 body {
     margin: 0;
+    isolation: isolate;
     background: var(--homi-bg);
     color: var(--homi-fg);
-    transition: background-color 0.4s ease, color 0.4s ease;
+    transition: color 0.4s ease;
     -webkit-font-smoothing: antialiased;
 }
 
+/* Fondo animado */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: -15%;
+    z-index: -1;
+    pointer-events: none;
+}
+
+:root:not(.dark) body::before {
+    --azul-homi: #d9e6ff;
+    inset: 0;
+    background:
+        radial-gradient(ellipse 18.4% 14.2%, var(--azul-homi), transparent),
+        radial-gradient(ellipse 14.2% 19.2%, var(--azul-homi), transparent),
+        radial-gradient(ellipse 19.2% 14.2%, var(--azul-homi), transparent);
+    background-size: 200% 200%;
+    background-repeat: no-repeat;
+    background-position: 82% 61%, 21% 68%, 47% 19%;
+    mask-image: radial-gradient(ellipse 68% 68%, black 76%, transparent);
+    animation: homi-calma 52s ease-in-out infinite;
+}
+
+.dark body::before {
+    background:
+        radial-gradient(ellipse 49% 52% at 43% 32%, var(--homi-bg) 52%, transparent 76%),
+        radial-gradient(ellipse 49% 48% at 77% 85%, var(--homi-bg) 56%, transparent 79%),
+        linear-gradient(115deg, var(--homi-bg) 16%, transparent 27% 72%, var(--homi-bg) 81%),
+        linear-gradient(16deg, var(--homi-bg) 22%, transparent 35% 65%, var(--homi-bg) 78%),
+        var(--fondo-azul);
+    animation: homi-marino 9s ease-in-out infinite;
+}
+
+@keyframes homi-calma {
+    0%, 100% {
+        background-position: 82% 61%, 21% 68%, 47% 19%;
+    }
+
+    16% {
+        background-position: 56% 57%, 15% 69%, 71% 15%;
+    }
+
+    33% {
+        background-position: 80% 69%, 21% 60%, 52% 18%;
+    }
+
+    50% {
+        background-position: 85% 68%, 45% 57%, 28% 15%;
+    }
+
+    67% {
+        background-position: 81% 57%, 23% 71%, 49% 18%;
+    }
+
+    84% {
+        background-position: 83% 28%, 18% 77%, 50% 46%;
+    }
+}
+
+@keyframes homi-marino {
+    0%, 100% {
+        transform: translate(0, 0);
+    }
+
+    35% {
+        transform: translate(6%, 4%) rotate(3deg);
+    }
+
+    70% {
+        transform: translate(-4%, -5%) rotate(-2deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :root:not(.dark) body::before,
+    .dark body::before {
+        animation: none;
+    }
+}
+
+/* Autocompletado de formularios */
+
 input:-webkit-autofill,
-input:-webkit-autofill:hover, 
-input:-webkit-autofill:focus, 
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
 input:-webkit-autofill:active {
     -webkit-box-shadow: 0 0 0 1000px var(--homi-bg) inset !important;
-    -webkit-text-fill-color: var(--homi-fg) !important; 
+    -webkit-text-fill-color: var(--homi-fg) !important;
     transition: background-color 5000s ease-in-out 0s;
 }
+
+/* Barra de desplazamiento */
 
 ::-webkit-scrollbar {
     width: 8px;

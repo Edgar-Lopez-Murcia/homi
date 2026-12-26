@@ -81,13 +81,13 @@ export default function Register() {
     }
 
     return (
-        <div className="h-screen w-full flex bg-white dark:bg-[#020617] overflow-hidden">
+        <div className="h-screen w-full flex overflow-hidden lg:bg-[color:var(--homi-bg)]">
             
             {/* --- PANEL IZQUIERDO --- */}
             <PanelMarca />
 
             {/* --- PANEL DERECHO --- */}
-            <main className="w-full lg:w-[40%] h-full overflow-y-auto bg-white dark:bg-[#020617] flex items-start justify-center p-6 sm:p-12 border-l border-gray-200 dark:border-neutral-800 relative z-20">
+            <main className="w-full lg:w-[40%] h-full overflow-y-auto flex items-start justify-center p-6 sm:p-12 border-l border-gray-200 dark:border-neutral-800 relative z-20">
                 <div className="w-full max-w-sm flex flex-col gap-5 mt-0 mb-8">
                     <button
                         type="button"
