@@ -152,7 +152,14 @@ export default function Navbar() {
     const isDark = theme === 'dark';
     const items = user ? AUTHENTICATED_ITEMS : PUBLIC_ITEMS;
 
-    const activeIndex = items.findIndex((item) => isRouteActive(pathname, item.route));
+    const desktopItems = useMemo(
+        () => items.filter((item) => item.group === 'main'),
+        [items],
+    );
+
+    const activeIndex = desktopItems.findIndex((item) =>
+        isRouteActive(pathname, item.route),
+    );
     const mobileMenuOpen = !isDesktop && menu === 'open';
     const mobileLayerActive = !isDesktop && menu !== 'closed';
 
@@ -175,21 +182,21 @@ export default function Navbar() {
     }, [isDesktop]);
 
     const liquidItems = useMemo<LiquidNavItem[]>(
-        () =>
-            items.map((item) => ({
-                label: item.label,
-                icon: <item.icon size={18} strokeWidth={1.8} />,
-                fx: 'pop',
-            })),
-        [items],
-    );
+    () =>
+        desktopItems.map((item) => ({
+            label: item.label,
+            icon: <item.icon size={18} strokeWidth={1.8} />,
+            fx: 'pop',
+        })),
+    [desktopItems],
+);
 
     const floating = isScrolled && !mobileLayerActive;
     const isCompact = floating && isScrollingDown && !isHovered && !isFocusWithin;
     const containerClass = !floating
         ? 'h-20 max-w-full w-full bg-transparent px-4 sm:px-8'
         : isCompact
-            ? 'h-12 max-w-4xl w-full rounded-full bg-white/60 dark:bg-slate-900/60 shadow-md ring-1 ring-black/5 dark:ring-white/10 backdrop-blur-md px-4 scale-95'
+            ? 'h-12 max-w-4xl lg:h-[60px] lg:max-w-[60rem] lg:scale-100 w-full rounded-full bg-white/60 dark:bg-slate-900/60 shadow-md ring-1 ring-black/5 dark:ring-white/10 backdrop-blur-md px-4 scale-95'
             : 'h-16 max-w-5xl w-full rounded-full bg-white/80 dark:bg-slate-900/80 shadow-lg ring-1 ring-black/5 dark:ring-white/10 backdrop-blur-xl px-4 scale-100';
 
     return (
@@ -203,7 +210,7 @@ export default function Navbar() {
                 className={`fixed inset-x-0 top-0 flex justify-center transition-[padding] duration-500 ease-in-out motion-reduce:transition-none ${mobileLayerActive ? 'z-[80] pointer-events-none' : 'z-50'} ${floating ? 'pt-4 px-4' : 'pt-0 px-0'}`}
             >
                 <div
-                    className={`relative flex items-center justify-between transition-[height,max-width,padding,transform,scale,border-radius,background-color,box-shadow,backdrop-filter] duration-500 ease-in-out motion-reduce:transition-none ${containerClass}`}
+                    className={`relative flex items-center justify-between lg:grid lg:grid-cols-[1fr_auto_1fr] transition-[height,max-width,padding,transform,scale,border-radius,background-color,box-shadow,backdrop-filter] duration-500 ease-in-out motion-reduce:transition-none ${containerClass}`}
                     style={
                         mobileLayerActive
                             ? {
@@ -226,9 +233,9 @@ export default function Navbar() {
                         onClick={closeMenu}
                         tabIndex={mobileLayerActive ? -1 : undefined}
                         aria-hidden={mobileLayerActive || undefined}
-                        className={`relative z-10 flex items-center gap-2 text-2xl font-bold tracking-tighter text-gray-900 dark:text-white transition-opacity duration-300 ${mobileLayerActive ? 'invisible opacity-0 pointer-events-none' : 'opacity-100 pointer-events-auto'}`}
+                        className={`relative z-10 flex items-center gap-2 lg:justify-self-start text-2xl font-bold tracking-tighter text-gray-900 dark:text-white transition-opacity duration-300 ${mobileLayerActive ? 'invisible opacity-0 pointer-events-none' : 'opacity-100 pointer-events-auto'}`}
                     >
-                        <Logo className="w-[84px]" />
+                        <Logo className="w-[84px] lg:w-[76px]" />
                     </Link>
                     
                     {isDesktop && (
@@ -241,7 +248,7 @@ export default function Navbar() {
                                 sound={false}
                                 items={liquidItems}
                                 onChange={(index: number) => {
-                                    const item = items[index];
+                                    const item = desktopItems[index];
 
                                     if (item) navigate(item.route);
                                 }}
@@ -249,8 +256,15 @@ export default function Navbar() {
                         </div>
                     )}
 
-                    <div className="relative z-10 flex items-center gap-1 pointer-events-auto sm:gap-2">
-                        {user && (
+                    <div className="relative z-10 flex items-center gap-1 pointer-events-auto sm:gap-2 lg:justify-self-end lg:gap-4">
+
+                        <ThemeToggle
+                            isDark={isDark}
+                            onToggle={toggleTheme}
+                            reduceMotion={reduceMotion}
+                        />
+
+                        {user ? (
                             <button
                                 type="button"
                                 onClick={handleLogout}
@@ -259,9 +273,23 @@ export default function Navbar() {
                                 <LogOut className="h-4 w-4" />
                                 Salir
                             </button>
-                        )}
+                        ) : (
+                            <div className="hidden items-center whitespace-nowrap lg:flex gap-6">
+                                <Link
+                                    to="/login"
+                                    className="rounded-md text-sm font-medium text-[#0b132b] transition-colors hover:text-blue-600 focus-visible:ring-2 focus-visible:ring-blue-500 dark:text-white dark:hover:text-blue-300"
+                                >
+                                    Iniciar sesión
+                                </Link>
 
-                        <ThemeToggle isDark={isDark} onToggle={toggleTheme} reduceMotion={reduceMotion} />
+                                <Link
+                                    to="/register"
+                                    className="inline-flex h-9 items-center rounded-full bg-[#0b132b] text-[13px] font-semibold text-white transition-colors motion-safe:active:scale-95 hover:bg-[#172554] focus-visible:ring-2 focus-visible:ring-blue-500 dark:bg-white dark:text-[#0b132b] dark:hover:bg-slate-200 px-[19px]"
+                                >
+                                    Registrarse
+                                </Link>
+                            </div>
+                        )}
 
                         <motion.button
                             id="homi-mobile-menu-trigger"
@@ -273,7 +301,10 @@ export default function Navbar() {
                             whileTap={reduceMotion ? undefined : { scale: 0.92 }}
                             className={`${CONTROL_CLASS} lg:hidden`}
                         >
-                            <HamburgerIcon isOpen={mobileMenuOpen} reduceMotion={reduceMotion} />
+                            <HamburgerIcon
+                                isOpen={mobileMenuOpen}
+                                reduceMotion={reduceMotion}
+                            />
                         </motion.button>
                     </div>
                 </div>
