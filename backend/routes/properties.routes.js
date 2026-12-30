@@ -1,6 +1,7 @@
 // routes/properties.routes.js
 import express from 'express';
 import Properties from '../models/Properties.js';
+import { getLocations } from '../controllers/locations.controller.js';
 
 import verificarToken from '../middleware/auth.js';
 import verificarAdmin from '../middleware/admin.js';
@@ -32,7 +33,7 @@ const router = express.Router();
 //  RUTAS PÚBLICAS
 
 router.get('/', getProperties);
-
+router.get('/ubicaciones', getLocations);
 
 
 //  RUTAS PRIVADAS Y DE ADMINISTRACIÓN

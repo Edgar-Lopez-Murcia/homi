@@ -1,11 +1,12 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence, useScroll, useMotionValueEvent, useReducedMotion } from 'framer-motion';
-import { LogOut, Sun, Moon } from 'lucide-react';
+import { LogOut, Sun, Moon, Search, SlidersHorizontal, X } from 'lucide-react';
 
 import { useAuth } from '../../context/AuthContext';
 import { useTheme } from '../../context/ThemeContext';
 import { LiquidNavbar, type LiquidNavItem } from '../ui/LiquidNavbar';
+import LocationSearch from './LocationSearch';
 import MobileMenu from './MobileMenu';
 import { PUBLIC_ITEMS, AUTHENTICATED_ITEMS, isRouteActive } from './navigation';
 import { useMediaQuery } from '../../hooks/useMediaQuery';
@@ -16,7 +17,7 @@ const SCROLL_TOLERANCE_PX = 8;
 const DESKTOP_BREAKPOINT = '(min-width: 1024px)';
 
 const CONTROL_CLASS = `
-    relative grid h-11 w-11 shrink-0 place-items-center border-0 bg-transparent p-0
+    grid h-11 w-11 shrink-0 place-items-center border-0 bg-transparent p-0
     text-slate-700 shadow-none transition-colors duration-200 hover:text-sky-500
     focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500
     dark:text-slate-300 dark:hover:text-sky-400 motion-reduce:transition-none
@@ -67,7 +68,7 @@ function ThemeToggle({ isDark, onToggle, reduceMotion }: ThemeToggleProps) {
             aria-label={isDark ? 'Activar tema claro' : 'Activar tema oscuro'}
             title={isDark ? 'Tema claro' : 'Tema oscuro'}
             whileTap={reduceMotion ? undefined : { scale: 0.9 }}
-            className={`${CONTROL_CLASS} lg:rounded-full lg:bg-gray-100/80 dark:lg:bg-slate-800/80`}
+            className={`${CONTROL_CLASS} relative`}
         >
             <span className="relative grid h-6 w-6 place-items-center">
                 <AnimatePresence initial={false}>
@@ -149,6 +150,12 @@ export default function Navbar() {
     const [isFocusWithin, setIsFocusWithin] = useState(false);
     const [menu, setMenu] = useState<'closed' | 'open' | 'closing'>('closed');
 
+    const [searching, setSearching] = useState(false);
+    const [panel, setPanel] = useState<'menu' | 'filters' | null>(null);
+    const trigger = useRef<HTMLButtonElement>(null);
+    const root = useRef<HTMLDivElement>(null);
+    const duration = reduceMotion ? 0 : 0.4;
+    const slide = { duration, ease: [0.4, 0, 0.22, 1] as const };
     const isDark = theme === 'dark';
     const items = user ? AUTHENTICATED_ITEMS : PUBLIC_ITEMS;
 
@@ -167,50 +174,110 @@ export default function Navbar() {
         setMenu((state) => state === 'open' ? 'closing' : state);
     }, []);
 
+    const closeSearch = useCallback(() => {
+        setSearching(false);
+        setPanel(null);
+    }, []);
+
+    useLayoutEffect(() => {
+        if (!searching) return;
+
+        const button = trigger.current;
+        const { overflow } = document.body.style;
+        document.body.style.overflow = 'hidden';
+
+        // Mantiene el foco dentro del navbar sin crear un segundo diálogo.
+        const siblings: HTMLElement[] = [];
+        let node: HTMLElement | null = root.current;
+
+        while (node && node !== document.body && node.parentElement) {
+            for (const sibling of Array.from(node.parentElement.children)) {
+                if (sibling !== node && sibling instanceof HTMLElement && !sibling.inert) {
+                    sibling.inert = true;
+                    siblings.push(sibling);
+                }
+            }
+            node = node.parentElement;
+        }
+
+        return () => {
+            siblings.forEach((element) => { element.inert = false; });
+            document.body.style.overflow = overflow;
+            requestAnimationFrame(() => button?.focus({ preventScroll: true }));
+        };
+    }, [searching]);
+
     function handleLogout() {
+        closeSearch();
         logout();
         closeMenu();
         navigate('/');
     }
 
-    useEffect(closeMenu, [pathname, closeMenu]);
+    useEffect(() => {
+        closeMenu();
+        closeSearch();
+    }, [pathname, closeMenu, closeSearch]);
 
     useEffect(() => {
+        setPanel(null);
         if (isDesktop) setMenu('closed');
         else setIsHovered(false);
         setIsFocusWithin(false);
     }, [isDesktop]);
 
     const liquidItems = useMemo<LiquidNavItem[]>(
-    () =>
-        desktopItems.map((item) => ({
-            label: item.label,
-            icon: <item.icon size={18} strokeWidth={1.8} />,
-            fx: 'pop',
-        })),
-    [desktopItems],
-);
+        () =>
+            desktopItems.map((item) => ({
+                label: item.label,
+                icon: <item.icon size={18} strokeWidth={1.8} />,
+                fx: 'pop',
+            })),
+        [desktopItems],
+    );
 
     const floating = isScrolled && !mobileLayerActive;
-    const isCompact = floating && isScrollingDown && !isHovered && !isFocusWithin;
+    const isCompact = floating && !searching && isScrollingDown && !isHovered && !isFocusWithin;
     const containerClass = !floating
         ? 'h-20 max-w-full w-full bg-transparent px-4 sm:px-8'
         : isCompact
-            ? 'h-12 max-w-4xl lg:h-[60px] lg:max-w-[60rem] lg:scale-100 w-full rounded-full bg-white/60 dark:bg-slate-900/60 shadow-md ring-1 ring-black/5 dark:ring-white/10 backdrop-blur-md px-4 scale-95'
-            : 'h-16 max-w-5xl w-full rounded-full bg-white/80 dark:bg-slate-900/80 shadow-lg ring-1 ring-black/5 dark:ring-white/10 backdrop-blur-xl px-4 scale-100';
+            ? 'h-12 max-w-4xl lg:h-[60px] lg:max-w-[68.5rem] lg:scale-100 w-full rounded-full bg-white/60 dark:bg-slate-900/60 shadow-md ring-1 ring-black/5 dark:ring-white/10 backdrop-blur-md px-4 scale-95'
+            : 'h-16 max-w-5xl lg:max-w-[70rem] w-full rounded-full bg-white/80 dark:bg-slate-900/80 shadow-lg ring-1 ring-black/5 dark:ring-white/10 backdrop-blur-xl px-4 scale-100';
 
     return (
         <div
             id="homi-navigation-root"
-            role={mobileLayerActive ? 'dialog' : undefined}
-            aria-modal={mobileLayerActive ? true : undefined}
-            aria-label={mobileLayerActive ? 'Menú de navegación' : undefined}
+            className="text-[#0b132b] dark:text-[#f1f7ff]"
+            ref={root}
+            role={mobileLayerActive || searching ? 'dialog' : undefined}
+            onKeyDown={(event) => {
+                if (!searching || event.key !== 'Escape' || event.nativeEvent.isComposing) return;
+                event.preventDefault();
+                if (panel) setPanel(null);
+                else closeSearch();
+            }}
+            aria-modal={mobileLayerActive || searching || undefined}
+            aria-label={searching ? 'Buscar ubicación' : mobileLayerActive ? 'Menú de navegación' : undefined}
         >
+            <AnimatePresence>
+                {searching && (
+                    <motion.div
+                        aria-hidden="true"
+                        className="fixed inset-0 z-40 bg-white/40 backdrop-blur-md dark:bg-slate-950/50"
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0, pointerEvents: 'none' }}
+                        transition={{ duration: duration * 0.6 }}
+                        onClick={closeSearch}
+                    />
+                )}
+            </AnimatePresence>
+
             <header
                 className={`fixed inset-x-0 top-0 flex justify-center transition-[padding] duration-500 ease-in-out motion-reduce:transition-none ${mobileLayerActive ? 'z-[80] pointer-events-none' : 'z-50'} ${floating ? 'pt-4 px-4' : 'pt-0 px-0'}`}
             >
                 <div
-                    className={`relative flex items-center justify-between lg:grid lg:grid-cols-[1fr_auto_1fr] transition-[height,max-width,padding,transform,scale,border-radius,background-color,box-shadow,backdrop-filter] duration-500 ease-in-out motion-reduce:transition-none ${containerClass}`}
+                    className={`relative flex items-center gap-1 sm:gap-2 xl:gap-3 lg:px-3 xl:px-6 transition-[height,max-width,padding,transform,scale,border-radius,background-color,box-shadow,backdrop-filter] duration-500 ease-in-out motion-reduce:transition-none ${containerClass}`}
                     style={
                         mobileLayerActive
                             ? {
@@ -228,18 +295,14 @@ export default function Navbar() {
                         if (!event.currentTarget.contains(event.relatedTarget)) setIsFocusWithin(false);
                     }}
                 >
-                    <Link
-                        to="/"
-                        onClick={closeMenu}
-                        tabIndex={mobileLayerActive ? -1 : undefined}
-                        aria-hidden={mobileLayerActive || undefined}
-                        className={`relative z-10 flex items-center gap-2 lg:justify-self-start text-2xl font-bold tracking-tighter text-gray-900 dark:text-white transition-opacity duration-300 ${mobileLayerActive ? 'invisible opacity-0 pointer-events-none' : 'opacity-100 pointer-events-auto'}`}
-                    >
-                        <Logo className="w-[84px] lg:w-[76px]" />
-                    </Link>
-                    
                     {isDesktop && (
-                        <div className="hidden flex-1 items-center justify-center lg:flex">
+                        <motion.div
+                            initial={false}
+                            inert={searching}
+                            animate={{ opacity: searching ? 0 : 1, x: searching ? -36 : 0 }}
+                            transition={{ duration: duration * 0.55, delay: searching ? 0 : duration * 0.35 }}
+                            className="absolute inset-x-0 mx-auto w-fit"
+                        >
                             <LiquidNavbar
                                 tone={isDark ? 'dark' : 'light'}
                                 glass="clear"
@@ -253,60 +316,166 @@ export default function Navbar() {
                                     if (item) navigate(item.route);
                                 }}
                             />
-                        </div>
+                        </motion.div>
                     )}
 
-                    <div className="relative z-10 flex items-center gap-1 pointer-events-auto sm:gap-2 lg:justify-self-end lg:gap-4">
-
-                        <ThemeToggle
-                            isDark={isDark}
-                            onToggle={toggleTheme}
-                            reduceMotion={reduceMotion}
-                        />
-
-                        {user ? (
-                            <button
-                                type="button"
-                                onClick={handleLogout}
-                                className="hidden items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold text-gray-500 transition-colors hover:bg-red-50 hover:text-red-600 dark:text-gray-400 dark:hover:bg-red-900/20 dark:hover:text-red-400 lg:flex"
-                            >
-                                <LogOut className="h-4 w-4" />
-                                Salir
-                            </button>
-                        ) : (
-                            <div className="hidden items-center whitespace-nowrap lg:flex gap-6">
-                                <Link
-                                    to="/login"
-                                    className="rounded-md text-sm font-medium text-[#0b132b] transition-colors hover:text-blue-600 focus-visible:ring-2 focus-visible:ring-blue-500 dark:text-white dark:hover:text-blue-300"
-                                >
-                                    Iniciar sesión
-                                </Link>
-
-                                <Link
-                                    to="/register"
-                                    className="inline-flex h-9 items-center rounded-full bg-[#0b132b] text-[13px] font-semibold text-white transition-colors motion-safe:active:scale-95 hover:bg-[#172554] focus-visible:ring-2 focus-visible:ring-blue-500 dark:bg-white dark:text-[#0b132b] dark:hover:bg-slate-200 px-[19px]"
-                                >
-                                    Registrarse
-                                </Link>
-                            </div>
-                        )}
-
-                        <motion.button
-                            id="homi-mobile-menu-trigger"
-                            type="button"
-                            onClick={mobileMenuOpen ? closeMenu : () => setMenu('open')}
-                            aria-label={mobileMenuOpen ? 'Cerrar menú' : 'Abrir menú'}
-                            aria-expanded={mobileMenuOpen}
-                            aria-controls={mobileLayerActive ? 'homi-mobile-menu' : undefined}
-                            whileTap={reduceMotion ? undefined : { scale: 0.92 }}
-                            className={`${CONTROL_CLASS} lg:hidden`}
+                    <div className="pointer-events-none relative flex h-11 min-w-0 flex-1 items-center">
+                        <motion.div
+                            initial={false}
+                            inert={mobileLayerActive || (searching && !isDesktop)}
+                            animate={{
+                                x: searching ? (isDesktop ? 52 : -24) : 0,
+                                opacity: mobileLayerActive || (searching && !isDesktop) ? 0 : 1,
+                            }}
+                            transition={slide}
+                            className="pointer-events-auto"
                         >
-                            <HamburgerIcon
-                                isOpen={mobileMenuOpen}
-                                reduceMotion={reduceMotion}
-                            />
-                        </motion.button>
+                            <Link to="/" onClick={closeSearch}>
+                                <Logo className="w-[84px] lg:w-[76px]" />
+                            </Link>
+                        </motion.div>
+
+                        <AnimatePresence>
+                            {searching && isDesktop && (
+                                <motion.div
+                                    key="menu"
+                                    className="pointer-events-auto absolute left-0 z-20"
+                                    initial={{ opacity: 0, x: -20 }}
+                                    animate={{ opacity: 1, x: 0 }}
+                                    exit={{ opacity: 0, x: -20 }}
+                                    transition={slide}
+                                >
+                                    <button
+                                        type="button"
+                                        aria-label="Menú de navegación"
+                                        aria-expanded={panel === 'menu'}
+                                        className={CONTROL_CLASS}
+                                        onClick={() => setPanel(panel === 'menu' ? null : 'menu')}
+                                    >
+                                        <HamburgerIcon isOpen={panel === 'menu'} reduceMotion={reduceMotion} />
+                                    </button>
+                                    {panel === 'menu' && (
+                                        <nav className="absolute top-full mt-3 grid w-60 rounded-2xl bg-white p-3 shadow-xl dark:bg-slate-900">
+                                            {items.map(({ label, route, icon: Icon }) => (
+                                                <Link key={route} to={route} onClick={closeSearch} className="flex gap-3 rounded-xl p-3 hover:bg-sky-500/10">
+                                                    <Icon size={20} />{label}
+                                                </Link>
+                                            ))}
+                                            {user && (
+                                                <button type="button" onClick={handleLogout} className="p-3 text-left">
+                                                    Salir
+                                                </button>
+                                            )}
+                                        </nav>
+                                    )}
+                                </motion.div>
+                            )}
+
+                            {searching && (
+                                <LocationSearch
+                                    key="search"
+                                    panel={panel}
+                                    dismissPanel={() => setPanel(null)}
+                                    duration={duration}
+                                />
+                            )}
+                        </AnimatePresence>
+
+                        {!mobileLayerActive && (
+                            <button
+                                ref={trigger}
+                                type={searching ? 'submit' : 'button'}
+                                form={searching ? 'homi-search' : undefined}
+                                aria-label={searching ? 'Seleccionar sugerencia' : 'Buscar inmuebles'}
+                                aria-expanded={searching}
+                                className={`${CONTROL_CLASS} pointer-events-auto absolute right-0`}
+                                onClick={(event) => {
+                                    if (searching) return;
+                                    event.preventDefault();
+                                    setSearching(true);
+                                }}
+                            >
+                                <Search size={22} />
+                            </button>
+                        )}
                     </div>
+
+                    <ThemeToggle isDark={isDark} onToggle={toggleTheme} reduceMotion={reduceMotion} />
+
+                    <div className="relative hidden lg:flex lg:min-w-24">
+                        <motion.div
+                            initial={false}
+                            inert={searching}
+                            animate={{ x: searching ? 20 : 0, opacity: searching ? 0 : 1 }}
+                            transition={{ duration: duration * 0.5, delay: searching ? 0 : duration * 0.4 }}
+                        >
+                            {user ? (
+                                <button
+                                    type="button"
+                                    onClick={handleLogout}
+                                    className="hidden items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold text-gray-500 transition-colors hover:bg-red-50 hover:text-red-600 dark:text-gray-400 dark:hover:bg-red-900/20 dark:hover:text-red-400 lg:flex"
+                                >
+                                    <LogOut className="h-4 w-4" />
+                                    Salir
+                                </button>
+                            ) : (
+                                <div className="hidden items-center whitespace-nowrap lg:flex gap-4 xl:gap-6">
+                                    <Link
+                                        to="/login"
+                                        className="rounded-md text-sm font-medium text-[#0b132b] transition-colors hover:text-blue-600 focus-visible:ring-2 focus-visible:ring-blue-500 dark:text-white dark:hover:text-blue-300"
+                                    >
+                                        Iniciar sesión
+                                    </Link>
+
+                                    <Link
+                                        to="/register"
+                                        className="inline-flex h-9 items-center rounded-full bg-[#0b132b] text-[13px] font-semibold text-white transition-colors motion-safe:active:scale-95 hover:bg-[#172554] focus-visible:ring-2 focus-visible:ring-blue-500 dark:bg-white dark:text-[#0b132b] dark:hover:bg-slate-200 px-[19px]"
+                                    >
+                                        Registrarse
+                                    </Link>
+                                </div>
+                            )}
+                        </motion.div>
+
+                        <AnimatePresence>
+                            {searching && (
+                                <motion.div
+                                    initial={{ opacity: 0, x: 16 }}
+                                    animate={{ opacity: 1, x: 0 }}
+                                    exit={{ opacity: 0, x: 16 }}
+                                    transition={{ duration: duration * 0.5, delay: duration * 0.25 }}
+                                    className="absolute inset-0 flex items-center justify-between"
+                                >
+                                    <button
+                                        type="button"
+                                        aria-label="Filtros"
+                                        aria-expanded={panel === 'filters'}
+                                        onClick={() => setPanel(panel === 'filters' ? null : 'filters')}
+                                        className="flex h-10 items-center gap-2 rounded-full border border-current/20 px-3 text-sm"
+                                    >
+                                        <SlidersHorizontal size={18} />
+                                        {!user && 'Filtros'}
+                                    </button>
+                                    <button type="button" aria-label="Cerrar búsqueda" onClick={closeSearch} className={CONTROL_CLASS}>
+                                        <X size={22} />
+                                    </button>
+                                </motion.div>
+                            )}
+                        </AnimatePresence>
+                    </div>
+
+                    <motion.button
+                        id="homi-mobile-menu-trigger"
+                        type="button"
+                        onClick={searching ? closeSearch : mobileMenuOpen ? closeMenu : () => setMenu('open')}
+                        aria-label={searching ? 'Cerrar búsqueda' : mobileMenuOpen ? 'Cerrar menú' : 'Abrir menú'}
+                        aria-expanded={mobileMenuOpen}
+                        aria-controls={mobileLayerActive ? 'homi-mobile-menu' : undefined}
+                        whileTap={reduceMotion ? undefined : { scale: 0.92 }}
+                        className={`${CONTROL_CLASS} lg:hidden`}
+                    >
+                        <HamburgerIcon isOpen={mobileMenuOpen || searching} reduceMotion={reduceMotion} />
+                    </motion.button>
                 </div>
             </header>
 
